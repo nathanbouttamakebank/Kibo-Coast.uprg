@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibo &amp; Coast Icon Maker</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #F7F5F0; color: #191816; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-family: Georgia, serif; }
+  p { color: #58554F; margin: 0 0 24px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  form { display: grid; gap: 14px; min-width: 260px; flex: 1; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+  input[type=text] { font: inherit; font-size: 18px; padding: 8px 10px; border: 1px solid #C9C3B7; border-radius: 6px; background: #FDFCF9; }
+  input[type=color] { width: 64px; height: 36px; border: none; padding: 0; background: none; }
+  .previews { display: flex; gap: 18px; align-items: flex-end; }
+  .previews figure { margin: 0; text-align: center; font-size: 12px; color: #58554F; }
+  canvas { display: block; width: 160px; height: 160px; border-radius: 18px; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  #round { width: 96px; height: 96px; border-radius: 50%; }
+  button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 6px; border: none; background: #1C2E26; color: #FDFCF9; cursor: pointer; }
+  .hint { font-size: 13px; color: #58554F; font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kibo &amp; Coast Icon Maker</h1>
+  <p>Generate icon-192.png and icon-512.png for your PWA folder.</p>
+  <div class="row">
+    <form id="form">
+      <label>Monogram or Emoji <input type="text" id="glyph" value="KC" maxlength="8"></label>
+      <label>Background colour <input type="color" id="bg" value="#1C2E26"></label>
+      <label>Letter colour <span class="hint">(used for letters)</span><input type="color" id="fg" value="#FDFCF9"></label>
+      <button type="button" id="download">Download icon-192.png and icon-512.png</button>
+      <span class="hint">Keep lettering centered inside the safe circle on the right.</span>
+    </form>
+    <div class="previews">
+      <figure><canvas id="square" width="512" height="512"></canvas>icon</figure>
+      <figure><canvas id="round" width="512" height="512"></canvas>as a circle</figure>
+    </div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+
+function draw(canvas, size) {
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext("2d");
+  g.fillStyle = $("bg").value;
+  g.fillRect(0, 0, size, size);
+  g.strokeStyle = "#9A7B4F";
+  g.lineWidth = Math.max(3, size * 0.015);
+  const inset = size * 0.14;
+  g.strokeRect(inset, inset, size - inset * 2, size - inset * 2);
+
+  const text = $("glyph").value.trim() || "KC";
+  const isLetters = /^[\p{L}\p{N}]+$/u.test(text);
+  const fontSize = size * (isLetters ? (text.length > 2 ? 0.24 : 0.31) : 0.44);
+  g.font = (isLetters ? "600 " : "") + fontSize + 'px Georgia, "Times New Roman", serif';
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = $("fg").value;
+  g.fillText(isLetters ? text.toUpperCase() : text, size / 2, size * 0.52);
+  return canvas;
+}
+
+function preview() { draw($("square"), 512); draw($("round"), 512); }
+
+function save(size) {
+  const canvas = draw(document.createElement("canvas"), size);
+  return new Promise((done) => canvas.toBlob((blob) => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "icon-" + size + ".png";
+    link.click();
+    setTimeout(() => { URL.revokeObjectURL(link.href); done(); }, 500);
+  }, "image/png"));
+}
+
+["glyph", "bg", "fg"].forEach((id) => $(id).addEventListener("input", preview));
+$("download").onclick = async () => { await save(192); await save(512); };
+preview();
+</script>
+</body>
+</html>
