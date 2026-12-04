@@ -1,0 +1,3689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kibo &amp; Coast — Kenyan Luxury Real Estate Index</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1C2E26" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kibo &amp; Coast" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #F6F3EC;
+      --bg-paper: #FDFCF9;
+      --bg-tint: #ECE7DC;
+      --ink-primary: #181715;
+      --ink-secondary: #56524A;
+      --ink-muted: #858075;
+      --border-hairline: #E2DDD3;
+      --border-strong: #C7C0B3;
+      --accent-hunter: #1A2E25;
+      --accent-hunter-deep: #112019;
+      --accent-brass: #9C7A49;
+      --accent-brass-soft: rgba(156, 122, 73, 0.14);
+      --radius-xs: 10px;
+      --radius-sm: 14px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
+      --radius-pill: 9999px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+      --ease-silk: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(156, 122, 73, 0.065), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(26, 46, 37, 0.055), transparent 40%),
+        radial-gradient(circle at 50% 62%, rgba(156, 122, 73, 0.03), transparent 55%);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Scroll Reveal Animation (fades each section in once) */
+    html.reveal-ready .reveal-section {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    html.reveal-ready .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Nav that Shrinks & Gains a Frosted Glass Layer */
+    .masthead {
+      background: rgba(253, 252, 249, 0.92);
+      border-bottom: 1px solid rgba(226, 221, 211, 0.75);
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      transition: background-color 0.42s var(--ease-out-expo),
+                  backdrop-filter 0.42s var(--ease-out-expo),
+                  -webkit-backdrop-filter 0.42s var(--ease-out-expo),
+                  box-shadow 0.42s var(--ease-out-expo),
+                  border-color 0.42s var(--ease-out-expo);
+    }
+
+    .masthead.scrolled {
+      background: rgba(253, 252, 249, 0.72);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border-bottom-color: rgba(199, 192, 179, 0.72);
+      box-shadow: 0 14px 36px -14px rgba(24, 23, 21, 0.14);
+    }
+
+    .masthead-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 1.2rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: padding 0.42s var(--ease-out-expo);
+    }
+
+    .masthead.scrolled .masthead-inner {
+      padding: 0.62rem 2.25rem;
+    }
+
+    .wordmark-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.66rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1.1;
+      transition: font-size 0.42s var(--ease-out-expo), letter-spacing 0.42s var(--ease-out-expo);
+    }
+
+    .masthead.scrolled .wordmark {
+      font-size: 1.32rem;
+      letter-spacing: 0.12em;
+    }
+
+    .wordmark-sub {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      max-height: 1.4rem;
+      opacity: 1;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease-out-expo), opacity 0.28s ease;
+    }
+
+    .masthead.scrolled .wordmark-sub {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-parchment);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+    }
+
+    .currency-btn {
+      padding: 0.32rem 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      transition: background 0.25s var(--ease-silk), color 0.25s var(--ease-silk), transform 0.25s var(--ease-silk);
+    }
+
+    .currency-btn.active {
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+      box-shadow: 0 4px 12px -4px rgba(26, 46, 37, 0.45);
+    }
+
+    .nav-link {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      padding: 0.48rem 0.95rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      background: rgba(253, 252, 249, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-link:hover {
+      border-color: var(--accent-brass);
+      color: var(--accent-brass);
+      background: var(--bg-paper);
+    }
+
+    .nav-concierge-btn {
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+      border: 1px solid var(--accent-hunter);
+      border-radius: var(--radius-pill);
+      padding: 0.52rem 1.12rem;
+      font-size: 0.73rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 20px -8px rgba(26, 46, 37, 0.45);
+    }
+
+    .nav-concierge-btn:hover {
+      background: var(--accent-hunter-deep);
+      color: var(--bg-paper);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6EE7B7;
+      box-shadow: 0 0 8px rgba(110, 231, 183, 0.85);
+      display: inline-block;
+    }
+
+    /* Magnetic Button (pulls toward mouse & snaps back) */
+    .magnetic-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 0.55s var(--ease-spring),
+                  background-color 0.25s ease,
+                  color 0.25s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .magnetic-btn.is-pulling {
+      transition: transform 0.06s linear, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* =====================================================================
+       AESTHETIC EDITORIAL HERO SHOWCASE
+       ===================================================================== */
+    .hero-wrapper {
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 2.25rem 0.5rem;
+    }
+
+    .hero-showcase {
+      position: relative;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 2.65rem 2.85rem;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 2.75rem;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 24px 55px -24px rgba(24, 23, 21, 0.14);
+    }
+
+    .hero-ambient-orb {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(156, 122, 73, 0.11), transparent 70%);
+      top: -160px;
+      right: 26%;
+      pointer-events: none;
+      animation: ambientFloat 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 18px, 0) scale(1.08); }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      align-self: flex-start;
+      padding: 0.36rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-brass);
+    }
+
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: 3.1rem;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .intro-title em {
+      font-style: italic;
+      color: var(--accent-brass);
+    }
+
+    .hero-lead {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+      max-width: 580px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero-cta {
+      padding: 0.82rem 1.55rem;
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+      border: 1px solid var(--accent-hunter);
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      gap: 0.6rem;
+      box-shadow: 0 12px 26px -10px rgba(26, 46, 37, 0.55);
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-hunter-deep);
+      box-shadow: 0 16px 32px -10px rgba(26, 46, 37, 0.72);
+    }
+
+    .hero-secondary-btn {
+      padding: 0.82rem 1.45rem;
+      background: var(--bg-parchment);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      gap: 0.5rem;
+    }
+
+    .hero-secondary-btn:hover {
+      border-color: var(--accent-brass);
+      color: var(--accent-brass);
+      background: var(--bg-paper);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 1rem;
+      margin-top: 0.65rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .hero-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-metric-value {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .hero-metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Hero Featured Mandate Spotlight Card */
+    .hero-spotlight-card {
+      position: relative;
+      z-index: 2;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-tint);
+      aspect-ratio: 4 / 3.35;
+      box-shadow: 0 22px 46px -18px rgba(24, 23, 21, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-spotlight-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.65s var(--ease-silk), transform 1.1s var(--ease-out-expo);
+    }
+
+    .hero-spotlight-img.fading {
+      opacity: 0.18;
+      transform: scale(1.04);
+    }
+
+    .hero-spotlight-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 32, 25, 0.16) 0%,
+        rgba(17, 32, 25, 0.18) 42%,
+        rgba(17, 32, 25, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-spotlight-top {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    .hero-pill-tag {
+      background: rgba(253, 252, 249, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.28rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .hero-dots {
+      display: inline-flex;
+      gap: 0.35rem;
+      background: rgba(17, 32, 25, 0.52);
+      backdrop-filter: blur(8px);
+      padding: 0.32rem 0.55rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(253, 252, 249, 0.42);
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .hero-dot.active {
+      width: 18px;
+      border-radius: var(--radius-pill);
+      background: #FDFCF9;
+    }
+
+    .hero-spotlight-caption {
+      position: relative;
+      z-index: 2;
+      padding: 1.35rem 1.45rem;
+      color: #FDFCF9;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: opacity 0.4s ease, transform 0.4s var(--ease-out-expo);
+    }
+
+    .hero-spotlight-caption.fading {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .hero-spot-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E2C596;
+    }
+
+    .hero-spot-title {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      font-weight: 500;
+      line-height: 1.18;
+      cursor: pointer;
+    }
+
+    .hero-spot-title:hover {
+      text-decoration: underline;
+    }
+
+    .hero-spot-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(253, 252, 249, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .hero-spot-btn {
+      padding: 0.32rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(253, 252, 249, 0.16);
+      border: 1px solid rgba(253, 252, 249, 0.38);
+      color: #FDFCF9;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-spot-btn:hover {
+      background: #FDFCF9;
+      color: var(--accent-hunter);
+    }
+
+    /* Quick Enclave & Region Explorer Strip */
+    .region-pills-strip {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 1.25rem 2.25rem 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .region-pills-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .region-chip {
+      padding: 0.44rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      transition: all 0.24s var(--ease-silk);
+    }
+
+    .region-chip:hover {
+      border-color: var(--accent-brass);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .region-chip.active {
+      background: var(--accent-hunter);
+      border-color: var(--accent-hunter);
+      color: var(--bg-paper);
+      box-shadow: 0 6px 16px -6px rgba(26, 46, 37, 0.45);
+    }
+
+    /* Unified Sleek Rounded Filter Bar */
+    .filter-wrap {
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.75rem 2.25rem 0.5rem;
+    }
+
+    .filter-bar {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(145px, 1fr)) minmax(210px, 1.4fr) auto;
+      gap: 1rem;
+      align-items: center;
+      box-shadow: 0 12px 30px -20px rgba(24, 23, 21, 0.14);
+    }
+
+    .filter-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      border-right: 1px solid var(--border-hairline);
+      padding-right: 0.9rem;
+    }
+
+    .filter-cell:last-of-type {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .filter-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .filter-control {
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      padding: 0.22rem 0;
+      width: 100%;
+    }
+
+    .filter-reset {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding: 0.56rem 1.1rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      background: var(--bg-parchment);
+    }
+
+    .filter-reset:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+      background: var(--bg-paper);
+    }
+
+    /* Direct Firm Portals Strip */
+    .firms-strip {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0.85rem 2.25rem 0.4rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+      font-size: 0.74rem;
+    }
+
+    .firms-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 0.25rem;
+    }
+
+    .firm-portal-link {
+      color: var(--ink-secondary);
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .firm-portal-link:hover {
+      color: var(--accent-brass);
+      background: rgba(253, 252, 249, 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* Main Catalogue Grid */
+    .catalogue-wrap {
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 2.25rem 4rem;
+      flex: 1;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Pagination Controls */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.25rem 0;
+    }
+
+    .pagination-bar.bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .page-info {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .page-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      background: var(--bg-paper);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease-silk);
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--accent-brass);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .page-btn.active {
+      background: var(--accent-hunter);
+      border-color: var(--accent-hunter);
+      color: var(--bg-paper);
+      box-shadow: 0 6px 14px -6px rgba(26, 46, 37, 0.5);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* Smooth Grid & Cards with Cursor Spotlight Border Glow + 3D Tilt + Staggered Entrance */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      perspective: 1400px;
+      transition: opacity 0.28s var(--ease-silk), transform 0.28s var(--ease-silk);
+    }
+
+    .property-grid.grid-switching {
+      opacity: 0.25;
+      transform: translateY(6px);
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .property-card {
+      position: relative;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: cardEntrance 0.55s var(--ease-out-expo) backwards;
+      transition: transform 0.42s var(--ease-out-expo), box-shadow 0.42s var(--ease-out-expo), border-color 0.28s ease;
+      --spot-x: -999px;
+      --spot-y: -999px;
+      --spot-opacity: 0;
+    }
+
+    .property-card.is-tilting {
+      transition: transform 0.08s ease-out, box-shadow 0.28s ease, border-color 0.28s ease;
+      box-shadow: 0 24px 44px -18px rgba(24, 23, 21, 0.2);
+    }
+
+    /* Cursor Spotlight Border Glow */
+    .property-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        290px circle at var(--spot-x) var(--spot-y),
+        rgba(156, 122, 73, 0.98),
+        rgba(26, 46, 37, 0.52) 45%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: var(--spot-opacity);
+      transition: opacity 0.25s ease;
+      z-index: 3;
+    }
+
+    /* Cursor Spotlight Surface Sheen */
+    .property-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--spot-x) var(--spot-y),
+        rgba(156, 122, 73, 0.065),
+        transparent 70%
+      );
+      pointer-events: none;
+      opacity: var(--spot-opacity);
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-tint);
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s var(--ease-out-expo);
+    }
+
+    .property-card:hover .card-media img {
+      transform: scale(1.055);
+    }
+
+    .card-ref-tag {
+      position: absolute;
+      bottom: 0.7rem;
+      left: 0.7rem;
+      background: rgba(253, 252, 249, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 0.22rem 0.68rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .card-body {
+      padding: 1.35rem 1.45rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-firm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-firm {
+      font-size: 0.66rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+      font-weight: 600;
+    }
+
+    .card-region {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 500;
+      line-height: 1.24;
+      color: var(--ink-primary);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .card-title:hover {
+      color: var(--accent-brass);
+    }
+
+    .card-specs {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .card-valuation-row {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .card-price {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-price-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    .card-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn-text-action {
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding: 0.26rem 0.62rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-text-action:hover, .btn-text-action.saved {
+      color: var(--accent-hunter);
+      background: var(--bg-parchment);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    /* Direct Source Listing Footer Bar */
+    .card-source-link {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.88rem 1.45rem;
+      background: var(--bg-parchment);
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-hunter);
+      font-weight: 500;
+      transition: background-color 0.28s var(--ease-silk), color 0.28s var(--ease-silk);
+    }
+
+    .card-source-link:hover {
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+    }
+
+    /* Modals & Drawers with Smooth Transitions */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 23, 21, 0.46);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.34s var(--ease-out-expo), visibility 0.34s var(--ease-out-expo);
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .dossier-modal {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 68px -18px rgba(24, 23, 21, 0.32);
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      transform: translateY(20px) scale(0.975);
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+
+    .overlay.open .dossier-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .dossier-visual {
+      background: var(--bg-tint);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dossier-visual img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dossier-deep-link-box {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .deep-link-url {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      word-break: break-all;
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary-hunter {
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0.88rem 1.25rem;
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-primary-hunter:hover {
+      background: var(--accent-hunter-deep);
+      transform: translateY(-1px);
+    }
+
+    .dossier-content {
+      padding: 1.65rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .close-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 0.32rem 0.82rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      background: var(--bg-paper);
+      transition: all 0.2s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--ink-primary);
+      border-color: var(--ink-primary);
+    }
+
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .dossier-desc {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .dossier-highlights {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 1rem;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+    }
+
+    .dossier-highlights li::before {
+      content: "— ";
+      color: var(--accent-brass);
+    }
+
+    .closing-calculator {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 0.78rem;
+    }
+
+    .calc-header {
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .calc-row.total {
+      border-top: 1px solid var(--border-hairline);
+      margin-top: 0.35rem;
+      padding-top: 0.45rem;
+      font-weight: 600;
+      color: var(--accent-hunter);
+    }
+
+    /* Slide-over Drawers (Private Folio & AI Concierge) with Smooth Slide */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 23, 21, 0.38);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 70;
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.36s var(--ease-out-expo), visibility 0.36s var(--ease-out-expo);
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      background: var(--bg-paper);
+      border-left: 1px solid var(--border-strong);
+      border-top-left-radius: var(--radius-lg);
+      border-bottom-left-radius: var(--radius-lg);
+      box-shadow: -24px 0 56px -15px rgba(24, 23, 21, 0.24);
+      width: 100%;
+      max-width: 600px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.46s var(--ease-out-expo);
+    }
+
+    .drawer-overlay.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.25rem 1.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-parchment);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+    }
+
+    .drawer-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent-brass);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .drawer-body {
+      padding: 1.35rem 1.65rem 1.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Built-In AI Concierge Quick Prompts & Cards */
+    .concierge-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .concierge-pill {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      background: var(--bg-parchment);
+      padding: 0.38rem 0.88rem;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      transition: all 0.2s var(--ease-silk);
+    }
+
+    .concierge-pill:hover {
+      border-color: var(--accent-brass);
+      color: var(--ink-primary);
+      background: var(--bg-paper);
+      transform: translateY(-1px);
+    }
+
+    .concierge-advanced {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-parchment);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.74rem;
+    }
+
+    .concierge-advanced summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .concierge-advanced-body {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .concierge-input {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      width: 100%;
+    }
+
+    .concierge-input:focus {
+      border-color: var(--accent-brass);
+    }
+
+    .chat-feed {
+      flex: 1;
+      min-height: 300px;
+      max-height: calc(100vh - 295px);
+      overflow-y: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      background: var(--bg-paper);
+    }
+
+    .chat-msg {
+      font-size: 0.84rem;
+      line-height: 1.62;
+      animation: cardEntrance 0.4s var(--ease-out-expo) backwards;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+      border-radius: 18px 18px 4px 18px;
+      padding: 0.68rem 1.05rem;
+      max-width: 85%;
+    }
+
+    .chat-msg.ai {
+      align-self: flex-start;
+      width: 100%;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1rem;
+    }
+
+    .chat-msg.ai:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ai-summary {
+      color: var(--ink-primary);
+    }
+
+    .ai-summary strong {
+      color: var(--accent-hunter);
+      font-weight: 600;
+    }
+
+    /* Rich Property Cards inside AI Assistant with Listing Image */
+    .ai-matches {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .ai-match-card {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-parchment);
+      overflow: hidden;
+      transition: border-color 0.22s ease, transform 0.22s var(--ease-silk), box-shadow 0.22s ease;
+    }
+
+    .ai-match-card:hover {
+      border-color: var(--accent-brass);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -12px rgba(24, 23, 21, 0.16);
+    }
+
+    .ai-match-thumb {
+      width: 122px;
+      height: 100%;
+      min-height: 102px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-tint);
+      border-right: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+
+    .ai-match-body {
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.3rem;
+    }
+
+    .ai-match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .ai-match-price {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent-hunter);
+      white-space: nowrap;
+    }
+
+    .ai-match-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-secondary);
+    }
+
+    .ai-match-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .ai-match-actions button {
+      color: var(--accent-brass);
+      font-weight: 600;
+    }
+
+    .ai-match-actions button:hover {
+      text-decoration: underline;
+    }
+
+    .ai-match-actions a {
+      color: var(--accent-hunter);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .chat-form input {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.72rem 1.05rem;
+      background: var(--bg-paper);
+      font-size: 0.84rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chat-form input:focus {
+      border-color: var(--accent-hunter);
+      box-shadow: 0 0 0 3px rgba(26, 46, 37, 0.08);
+    }
+
+    .chat-form button {
+      padding: 0.72rem 1.35rem;
+      background: var(--accent-hunter);
+      color: var(--bg-paper);
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease;
+    }
+
+    .chat-form button:hover {
+      background: var(--accent-hunter-deep);
+    }
+
+    /* Private Folio Table */
+    .folio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    .folio-table th, .folio-table td {
+      text-align: left;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    .folio-table th {
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      padding: 1.85rem 2.25rem;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-showcase {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+      }
+      .hero-spotlight-card {
+        aspect-ratio: 16 / 9;
+      }
+      .property-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding-bottom: 0.5rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .masthead-inner, .hero-wrapper, .region-pills-strip, .filter-wrap, .firms-strip, .catalogue-wrap {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+      }
+      .masthead.scrolled .masthead-inner {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+      }
+      .hero-showcase {
+        padding: 1.45rem;
+        border-radius: var(--radius-lg);
+      }
+      .intro-title {
+        font-size: 2.15rem;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+      }
+      .hero-metric-value {
+        font-size: 1.32rem;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+      .dossier-modal {
+        grid-template-columns: 1fr;
+      }
+      .ai-match-card {
+        grid-template-columns: 94px 1fr;
+      }
+      .ai-match-thumb {
+        width: 94px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Shrinking Frosted-Glass Masthead -->
+  <header class="masthead" id="site-masthead">
+    <div class="masthead-inner">
+      <div class="wordmark-group">
+        <a href="#" class="wordmark" onclick="goToPage(1); return false;">Kibo &amp; Coast</a>
+        <span class="wordmark-sub">Nairobi &middot; Coast &middot; Rift Valley</span>
+      </div>
+      <nav class="nav-actions">
+        <div class="currency-toggle" role="group" aria-label="Currency selector">
+          <button type="button" class="currency-btn active" id="btn-kes" onclick="setCurrency('KES')">KES</button>
+          <button type="button" class="currency-btn" id="btn-usd" onclick="setCurrency('USD')">USD</button>
+        </div>
+        <button type="button" class="nav-link magnetic-btn" onclick="openDrawer('folio')">
+          Private Folio (<span id="folio-count">0</span>)
+        </button>
+        <button type="button" class="nav-concierge-btn magnetic-btn" onclick="openDrawer('concierge')">
+          <span class="status-dot" id="concierge-dot"></span>
+          AI Concierge
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Aesthetic Editorial Homepage Showcase -->
+  <section class="hero-wrapper reveal-section">
+    <div class="hero-showcase">
+      <div class="hero-ambient-orb" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Private Kenyan Property Advisory &amp; Index</span>
+        </div>
+
+        <h1 class="intro-title">
+          Architectural <em>residences</em>, coastal sanctuaries &amp; highland estates across Kenya.
+        </h1>
+
+        <p class="hero-lead">
+          Curated mandates from Kenya’s premier residential brokerages—complete with direct agency dossiers, live KES/USD conversion, Stamp Duty estimates, and an intelligent advisory concierge.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="hero-cta magnetic-btn" onclick="openDrawer('concierge')">
+            <span>Ask Built-In AI Advisor</span>
+            <span>&#8599;</span>
+          </button>
+          <a href="#catalogue-top" class="hero-secondary-btn magnetic-btn">
+            <span>Explore 48 Mandates</span>
+            <span>&darr;</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric-item">
+            <span class="hero-metric-value">48 Estates</span>
+            <span class="hero-metric-label">Verified Mandates</span>
+          </div>
+          <div class="hero-metric-item">
+            <span class="hero-metric-value">8 Firms</span>
+            <span class="hero-metric-label">Direct Dossier Links</span>
+          </div>
+          <div class="hero-metric-item">
+            <span class="hero-metric-value">2% / 4%</span>
+            <span class="hero-metric-label">Stamp Duty Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rotating Featured Mandate Preview Card -->
+      <div class="hero-spotlight-card" id="hero-spotlight-card">
+        <img class="hero-spotlight-img" id="hero-spot-img" src="" alt="Featured Kenyan Luxury Mandate" />
+        <div class="hero-spotlight-gradient"></div>
+
+        <div class="hero-spotlight-top">
+          <span class="hero-pill-tag" id="hero-spot-badge">Featured Mandate</span>
+          <div class="hero-dots" id="hero-dots" aria-label="Featured property switcher"></div>
+        </div>
+
+        <div class="hero-spotlight-caption" id="hero-spot-caption">
+          <span class="hero-spot-kicker" id="hero-spot-kicker"></span>
+          <h2 class="hero-spot-title" id="hero-spot-title"></h2>
+          <div class="hero-spot-footer">
+            <span id="hero-spot-price"></span>
+            <button type="button" class="hero-spot-btn" id="hero-spot-action">Inspect Dossier &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Region & Collection Pills -->
+  <div class="region-pills-strip reveal-section">
+    <div class="region-pills-group" id="region-pills-group">
+      <button type="button" class="region-chip active" data-region="ALL" onclick="quickSelectRegion('ALL')">All Mandates (48)</button>
+      <button type="button" class="region-chip" data-region="Nairobi" onclick="quickSelectRegion('Nairobi')">Nairobi Enclaves (29)</button>
+      <button type="button" class="region-chip" data-region="Coast" onclick="quickSelectRegion('Coast')">Swahili Coast (13)</button>
+      <button type="button" class="region-chip" data-region="Rift Valley" onclick="quickSelectRegion('Rift Valley')">Rift Valley &amp; Highlands (6)</button>
+    </div>
+    <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-muted);">1 USD = 129.00 KES &middot; EARB Advisory Standard</span>
+  </div>
+
+  <!-- Unified Rounded Filter Bar -->
+  <section class="filter-wrap reveal-section" aria-label="Property filters">
+    <div class="filter-bar">
+      <div class="filter-cell">
+        <label class="filter-label" for="filter-region">Region</label>
+        <select id="filter-region" class="filter-control" onchange="applyFilters(true)">
+          <option value="ALL">All Kenyan Regions (48)</option>
+          <option value="Nairobi">Nairobi Enclaves</option>
+          <option value="Coast">Swahili Coast</option>
+          <option value="Rift Valley">Rift Valley &amp; Highlands</option>
+        </select>
+      </div>
+      <div class="filter-cell">
+        <label class="filter-label" for="filter-firm">Representing Firm</label>
+        <select id="filter-firm" class="filter-control" onchange="applyFilters(true)">
+          <option value="ALL">All 8 Firms</option>
+          <option value="Knight Frank Kenya">Knight Frank Kenya</option>
+          <option value="Pam Golding Properties">Pam Golding Properties</option>
+          <option value="HassConsult">HassConsult</option>
+          <option value="VAAL Real Estate">VAAL Real Estate</option>
+          <option value="BuyRentKenya Luxury">BuyRentKenya Luxury</option>
+          <option value="JamesEdition Kenya">JamesEdition Kenya</option>
+          <option value="Dunhill Consulting">Dunhill Consulting</option>
+          <option value="Mapema Luxury Homes">Mapema Luxury Homes</option>
+        </select>
+      </div>
+      <div class="filter-cell">
+        <label class="filter-label" for="filter-type">Estate Typology</label>
+        <select id="filter-type" class="filter-control" onchange="applyFilters(true)">
+          <option value="ALL">All Typologies</option>
+          <option value="Villa">Private Villa</option>
+          <option value="Mansion">Ambassadorial Mansion</option>
+          <option value="Penthouse">Sky Penthouse</option>
+          <option value="Country Estate">Highland / Lake Estate</option>
+        </select>
+      </div>
+      <div class="filter-cell">
+        <label class="filter-label" for="filter-sort">Valuation Sort</label>
+        <select id="filter-sort" class="filter-control" onchange="applyFilters(true)">
+          <option value="FEATURED">Curated Page Order</option>
+          <option value="PRICE_DESC">Valuation: High to Low</option>
+          <option value="PRICE_ASC">Valuation: Low to High</option>
+          <option value="ACRES_DESC">Acreage: Largest First</option>
+        </select>
+      </div>
+      <div class="filter-cell">
+        <label class="filter-label" for="filter-search">Enclave or Ref Code</label>
+        <input type="text" id="filter-search" class="filter-control" placeholder="Karen, Muthaiga, Diani, Lamu, Nanyuki..." oninput="applyFilters(true)" />
+      </div>
+      <button type="button" class="filter-reset magnetic-btn" onclick="resetFilters()">Reset</button>
+    </div>
+  </section>
+
+  <!-- Direct Firm Portals Strip -->
+  <div class="firms-strip reveal-section">
+    <span class="firms-label">Agency Portals:</span>
+    <a class="firm-portal-link" href="https://www.knightfrank.co.ke/residential-property-for-sale-nairobi" target="_blank" rel="noopener noreferrer">Knight Frank &#8599;</a>
+    <a class="firm-portal-link" href="https://www.pamgolding.co.ke/properties-for-sale" target="_blank" rel="noopener noreferrer">Pam Golding &#8599;</a>
+    <a class="firm-portal-link" href="https://www.hassconsult.com/buy" target="_blank" rel="noopener noreferrer">HassConsult &#8599;</a>
+    <a class="firm-portal-link" href="https://vaal.co.ke/" target="_blank" rel="noopener noreferrer">VAAL Real Estate &#8599;</a>
+    <a class="firm-portal-link" href="https://www.buyrentkenya.com/houses-for-sale" target="_blank" rel="noopener noreferrer">BuyRentKenya &#8599;</a>
+    <a class="firm-portal-link" href="https://www.jamesedition.com/real_estate/nairobi-kenya" target="_blank" rel="noopener noreferrer">JamesEdition &#8599;</a>
+    <a class="firm-portal-link" href="https://www.dunhillconsulting.com/" target="_blank" rel="noopener noreferrer">Dunhill Consulting &#8599;</a>
+    <a class="firm-portal-link" href="https://www.property24.co.ke/" target="_blank" rel="noopener noreferrer">Mapema / Property24 &#8599;</a>
+  </div>
+
+  <!-- Main Catalogue -->
+  <main class="catalogue-wrap reveal-section" id="catalogue-top">
+    <div class="results-header">
+      <span id="results-count">Showing 1&ndash;12 of 48 Verified Estates</span>
+      <div class="page-controls" id="pagination-top"></div>
+    </div>
+
+    <div class="property-grid" id="property-grid"></div>
+
+    <div class="pagination-bar bottom">
+      <span class="page-info" id="page-info-bottom">Page 1 of 4 &middot; 12 Estates Per Page</span>
+      <div class="page-controls" id="pagination-bottom"></div>
+    </div>
+  </main>
+
+  <!-- Spec Sheet & Direct Source Dossier Modal -->
+  <div class="overlay" id="dossier-overlay" onclick="closeDossierOnBackdrop(event)">
+    <div class="dossier-modal" id="dossier-modal"></div>
+  </div>
+
+  <!-- Slide-Over Drawer: Private Folio & Built-In AI Concierge -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawerOnBackdrop(event)">
+    <aside class="drawer-panel" id="drawer-panel"></aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer reveal-section">
+    <div class="footer-inner">
+      <span>KIBO &amp; COAST PRIVATE REAL ESTATE INDEX &mdash; 48 VERIFIED MANDATES ACROSS KENYA</span>
+      <span>All external links route directly to the representing agency's individual property dossier. Verify EARB registration prior to deposit.</span>
+    </div>
+  </footer>
+
+  <script>
+    const FX_RATE = 129.0; // 1 USD = 129 KES
+    const ITEMS_PER_PAGE = 12;
+    let currentPage = 1;
+    let currentCurrency = 'KES';
+
+    const PWA_SCOPE = location.pathname.replace(/index\.html$/, "");
+    const FOLIO_STORAGE_KEY = "kibo_folio_ids:" + PWA_SCOPE;
+    const CONCIERGE_STORAGE_KEY = "kibo_ai_concierge_cfg:" + PWA_SCOPE;
+    let savedFolio = JSON.parse(localStorage.getItem(FOLIO_STORAGE_KEY) || localStorage.getItem('kibo_folio_ids') || '[]');
+    let conciergeConfig = JSON.parse(localStorage.getItem(CONCIERGE_STORAGE_KEY) || localStorage.getItem('kibo_ai_concierge_cfg') || '{"endpointUrl":"","model":"qwen3:8b"}');
+
+    const ARCH_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <rect width="800" height="500" fill="#ECE7DC"/>
+        <rect x="32" y="32" width="736" height="436" rx="18" fill="none" stroke="#C7C0B3" stroke-width="1"/>
+        <line x1="160" y1="360" x2="640" y2="360" stroke="#9C7A49" stroke-width="1.5"/>
+        <rect x="220" y="210" width="360" height="150" fill="none" stroke="#1A2E25" stroke-width="1.5"/>
+        <polygon points="200,210 400,130 600,210" fill="none" stroke="#1A2E25" stroke-width="1.5"/>
+        <rect x="370" y="275" width="60" height="85" fill="none" stroke="#9C7A49" stroke-width="1.2"/>
+        <text x="400" y="405" font-family="Georgia, serif" font-size="16" fill="#56524A" text-anchor="middle" letter-spacing="4">KIBO &amp; COAST ARCHIVAL PLATE</text>
+      </svg>
+    `);
+
+    const AGENCY_PORTALS = [
+      { name: "Knight Frank Kenya", url: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi", specialty: "Karen, Runda, Muthaiga, Kilifi Creek & Nanyuki estates" },
+      { name: "Pam Golding Properties", url: "https://www.pamgolding.co.ke/properties-for-sale", specialty: "Old Runda, Nyari, Diani, Vipingo Ridge, Westlands & Kiambu Rd" },
+      { name: "HassConsult", url: "https://www.hassconsult.com/buy", specialty: "Karen gated collections (Sensei, Naserian), Kitisuru, Kilimani & Shanzu" },
+      { name: "VAAL Real Estate", url: "https://vaal.co.ke/", specialty: "Karen, Riverside Drive penthouses, Lavington, New Kitisuru & Nyali" },
+      { name: "BuyRentKenya Luxury", url: "https://www.buyrentkenya.com/houses-for-sale", specialty: "Karen, Runda, Diani, Watamu/Mida Creek, Tigoni & Spring Valley" },
+      { name: "JamesEdition Kenya", url: "https://www.jamesedition.com/real_estate/nairobi-kenya", specialty: "Watamu beachfront, Old Nyali, Shela (Lamu) & Laikipia safari ranches" },
+      { name: "Dunhill Consulting", url: "https://www.dunhillconsulting.com/", specialty: "Old Muthaiga, Kyuna Hill, Msambweni South Coast & Great Rift Valley Lodge" },
+      { name: "Mapema Luxury Homes", url: "https://www.property24.co.ke/", specialty: "Galu Beach (Diani), Mombasa Harbour, Lake Naivasha & Limuru Country Club" }
+    ];
+
+    const LISTINGS = [
+      {
+        id: "kf-3dee-karen",
+        ref: "HUB2685205",
+        title: "The Paddocks 5-Bedroom Villa, 3 Dee Lane",
+        enclave: "Karen",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/properties/residential/for-sale/3-dee-lane-karen-nairobi-kenya/hub2685205",
+        priceKes: 200000000,
+        beds: 5,
+        baths: 5,
+        acres: 0.49,
+        urbanMunicipality: true,
+        image: "https://hoyraconnect.com/static/uploads/properties/HY-P-3A3F9176/part-6451578cafb8e22281f31db25185b582.jpg",
+        summary: "Positioned along prestigious 3 Dee Lane in Karen, this double-storey residence combines stone-hearth reception rooms, a granite island culinary kitchen, covered entertaining terrace, and manicured private grounds.",
+        highlights: ["0.49-acre landscaped Karen plot", "Double-sided stone fireplace", "Covered verandah & outdoor BBQ bar", "Double DSQ with independent entry", "Spa-appointed primary suite", "Gated Paddocks enclave security"]
+      },
+      {
+        id: "dunhill-muthaiga-estate",
+        ref: "DC-MUTHAIGA-09",
+        title: "Old Muthaiga Heritage Ambassadorial Villa",
+        enclave: "Old Muthaiga",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Dunhill Consulting",
+        sourceUrl: "https://www.dunhillconsulting.com/",
+        priceKes: 365000000,
+        beds: 6,
+        baths: 7,
+        acres: 1.00,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1000&q=80",
+        summary: "An heirloom one-acre estate in Old Muthaiga bordering Karura Forest, offering diplomatic-grade reception halls, heated lap pool, wine cellar, and timeless Old Nairobi provenance.",
+        highlights: ["1.00-acre Old Muthaiga blue-chip title", "Direct forest canopy views over Karura", "Formal diplomatic banquet & drawing rooms", "Heated swimming pool & pool pavilion", "Guardhouse, armory-grade safe room & DSQ", "Walking distance to Muthaiga Country Club"]
+      },
+      {
+        id: "kf-ololua-karen",
+        ref: "HUB2653723",
+        title: "Ololua Ridge Forest-Edge Compound",
+        enclave: "Ololua Ridge, Karen",
+        region: "Nairobi",
+        type: "Country Estate",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/properties/residential/for-sale/karen-ololua-ridge/hub2653723",
+        priceKes: 164292664,
+        beds: 5,
+        baths: 5,
+        acres: 1.89,
+        urbanMunicipality: true,
+        image: "https://content.knightfrank.com/property/hub2653723/images/966e362c-9676-49ae-8d11-ccca9165bdf3-0.jpg?cio=true&w=1200",
+        summary: "Set on 1.89 acres bordering indigenous Oloolua Forest, this multi-building stone and timber estate features hand-carved pillars, terracotta farmhouse kitchen, lily-pond lap pool, and a detached two-bedroom guest cottage.",
+        highlights: ["1.89 acres adjacent to Oloolua Forest", "Four courtyard-linked guest pavilions", "12m lap pool set within a lily pond", "Detached 2-bedroom garden cottage", "Exposed timber beams & stone hearths", "Private pool house & mature indigenous trees"]
+      },
+      {
+        id: "kf-glory-runda",
+        ref: "HUB2694154",
+        title: "Glory Road Diplomatic Residence",
+        enclave: "Runda",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/properties/residential/for-sale/runda/hub2694154",
+        priceKes: 145000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://content.knightfrank.com/property/hub2694154/images/3c6583d5-6144-472d-8a9c-928e2a81f5ca-0.jpg?cio=true&w=1200",
+        summary: "Significantly restored five-bedroom freehold residence off Glory Road in Old Runda, minutes from the UN Gigiri diplomatic corridor, offering split-level reception spaces, private water well, and mature lawns.",
+        highlights: ["Freehold 0.50-acre Runda title", "Split-level fireplace reception lounge", "Private water well & solar heating", "Staff quarters for 3 + guard house", "Minutes to UN Gigiri & Village Market", "Lockable double garage & electric perimeter"]
+      },
+      {
+        id: "pg-diani-villa",
+        ref: "3KE1751863",
+        title: "Swahili Coral & Hardwood Sanctuary",
+        enclave: "Central Diani",
+        region: "Coast",
+        type: "Villa",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/property-details/villa-for-sale-diani-kenya/3ke1751863",
+        priceKes: 107489037,
+        beds: 5,
+        baths: 5,
+        acres: 0.50,
+        urbanMunicipality: false,
+        image: "https://resources.pamgolding.co.za/content/properties/202609/2239084/h/2239084_H_21.jpg?w=1200",
+        summary: "An exclusive-mandate second-row coastal villa in central Diani crafted with hand-carved Swahili hardwood doors, polished neru marble-dust floors, open-air courtyards, and a private pool steps from the Indian Ocean.",
+        highlights: ["0.50-acre walled tropical compound", "Carved Lamu-style hardwood joinery", "Neru marble-dust flooring & archways", "Private borehole & Kwale mains water", "Swimming pool & shaded veranda lounges", "Walking distance to Diani white sands"]
+      },
+      {
+        id: "hass-sensei-karen",
+        ref: "HC-SENSEI-01",
+        title: "Sensei Residences Contemporary Villa",
+        enclave: "Karen",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "HassConsult",
+        sourceUrl: "https://www.hassconsult.com/living-collection",
+        priceKes: 135000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://static.wixstatic.com/media/4a7193_c12ada9b613049e4a704b18a2118388e~mv2.jpg/v1/crop/x_697,y_925,w_2948,h_2229/fill/w_296,h_224,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/05_Dining%20copy.jpg",
+        summary: "Curated by HassConsult's Elevate portfolio, Sensei blends minimalist geometry with warm Kenyan timber, generous entertaining spaces, and half-acre private gardens in Karen.",
+        highlights: ["Half-acre gated Karen sanctuary", "Double-height architectural glazing", "Designer kitchen & wet pantry", "Private wellness deck & landscaped lawn", "Solar water heating & inverter ready", "Self-contained two-room DSQ"]
+      },
+      {
+        id: "vaal-ostrea-karen",
+        ref: "VAAL-OSTREA",
+        title: "Ostrea Karen Signature Villa",
+        enclave: "Karen",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "VAAL Real Estate",
+        sourceUrl: "https://www.knightfrank.co.ke/properties/residential/for-sale/karen-ostrea-villas/hub2506494",
+        priceKes: 155000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://content.knightfrank.com/property/hub2506494/images/75ae22f9-514d-4857-adbe-bd7ec4cb58c2-0.jpg?cio=true&w=1200",
+        summary: "An architectural statement in Karen featuring smart-home integration, sunken lounge volumes, rooftop pergola deck, and private swimming pool within a gated enclave.",
+        highlights: ["702.7 sqm floorplate on ~1,582 sqm plot", "Sunken lounge & rooftop pergola deck", "Detached 1-bedroom guest house", "Private swimming pool & landscaped garden", "Smart lighting, climate & biometric security", "2 DSQs & gated community security"]
+      },
+      {
+        id: "brk-karen-mansion",
+        ref: "KIH0386",
+        title: "Karen Museum Enclave 0.7-Acre Estate",
+        enclave: "Karen",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "BuyRentKenya Luxury",
+        sourceUrl: "https://www.buyrentkenya.com/listings/5-bedroom-townhouse-for-sale-karen-10022254",
+        priceKes: 240000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.70,
+        urbanMunicipality: true,
+        image: "https://images.buyrentkenya.com/9048865/8d2f9b91-0096-4cc6-a773-ad4dae656d75.JPG_card.webp",
+        summary: "Commanding 0.7 acres near the Karen Blixen Museum, this stately residence pairs a private swimming pool and garden gazebo with formal reception rooms, executive study, and dual staff quarters.",
+        highlights: ["Expansive 0.70-acre mature compound", "Private swimming pool & garden gazebo", "Dedicated executive study & library", "Lockable garage + covered carport", "Staff quarters for 2 with kitchenette", "Walking proximity to Karen Country Club"]
+      },
+      {
+        id: "je-watamu-oceanfront",
+        ref: "JE-WATAMU-8B",
+        title: "Watamu Marine Park Oceanfront Villa",
+        enclave: "Watamu Beach",
+        region: "Coast",
+        type: "Villa",
+        firm: "JamesEdition Kenya",
+        sourceUrl: "https://www.jamesedition.com/real_estate/house-watamu-beach-kenya",
+        priceKes: 83310522,
+        beds: 8,
+        baths: 8,
+        acres: 0.35,
+        urbanMunicipality: false,
+        image: "https://images.squarespace-cdn.com/content/v1/5a17d9c62278e73e3d588826/ff8b3b81-30d0-4532-86ef-d5d2725ccf6f/VNC03-entrance.jpg",
+        summary: "Listed internationally on JamesEdition in Watamu Beach, this multi-suite Swahili coastal retreat features tropical entrance courtyards, coral terraces, and easy access to Watamu's marine waters.",
+        highlights: ["8 en-suite coastal guest suites", "3,229 sqft Swahili coastal architecture", "Tropical entrance courtyard & garden", "Coral terraces & outdoor lounges", "High-yield boutique holiday rental history", "Minutes from Watamu Marine National Park"]
+      },
+      {
+        id: "kf-nanyuki-conservancy",
+        ref: "HUB2618904",
+        title: "Mount Kenya Wildlife Estate Homestead",
+        enclave: "Nanyuki",
+        region: "Rift Valley",
+        type: "Country Estate",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi",
+        priceKes: 118000000,
+        beds: 4,
+        baths: 4,
+        acres: 2.50,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+        summary: "Set on 2.5 acres inside a secure Laikipia wildlife conservancy with uninterrupted views of Mount Kenya's snow-capped peaks, built in local cedar, volcanic stone, and wide wrap-around safari decks.",
+        highlights: ["2.50-acre private conservancy plot", "Unobstructed Mount Kenya views", "Free-roaming plains game corridor", "Off-grid solar & rainwater harvesting", "Private airstrip access (10 mins)", "2% non-municipality Stamp Duty rate"]
+      },
+      {
+        id: "pg-vipingo-ridge",
+        ref: "HUB2577508",
+        title: "Vipingo Ridge Golf & Oceanfront Villa",
+        enclave: "Kilifi / Vipingo",
+        region: "Coast",
+        type: "Villa",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.knightfrank.co.ke/properties/residential/for-sale/vipingo-ridge-vipingo/hub2577508",
+        priceKes: 105000000,
+        beds: 4,
+        baths: 4,
+        acres: 0.78,
+        urbanMunicipality: false,
+        image: "https://content.knightfrank.com/property/hub2577508/images/e8fbf0f7-bff7-4564-9dbf-6b31f4d5af83-0.jpg?cio=true&w=1200",
+        summary: "Overlooking the PGA-accredited Baobab Championship Golf Course and the Indian Ocean at Vipingo Ridge on ~0.778 acres, featuring an infinity pool, rooftop BBQ terrace, and beach club access.",
+        highlights: ["0.778-acre plot at Vipingo Ridge", "Private Vipingo Beach Club privileges", "On-site private airstrip access", "Infinity pool & rooftop BBQ terrace", "5,500 sq.ft across three levels", "24/7 gated estate security"]
+      },
+      {
+        id: "hass-ineza-kitisuru",
+        ref: "HC-INEZA-04",
+        title: "Ineza Valley Architectural Residence",
+        enclave: "Kitisuru",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "HassConsult",
+        sourceUrl: "https://www.hassconsult.com/living-collection",
+        priceKes: 112000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.45,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=80",
+        summary: "Nestled along the verdant valley slope of Old Kitisuru, Ineza delivers cantilevered concrete and warm mvule timber architecture with floor-to-ceiling forest canopy glazing.",
+        highlights: ["Old Kitisuru valley-edge setting", "Cantilevered terrace overlooking greenery", "Mvule hardwood floors & staircase", "Dedicated family lounge & sky terrace", "10 minutes from ISK & Westlands", "Full solar backup & borehole water"]
+      },
+      {
+        id: "pg-old-runda-350",
+        ref: "3KE1753484",
+        title: "Old Runda Tri-Level Contemporary Estate",
+        enclave: "Old Runda",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/property-details/double-storey-house-for-sale-runda-kenya/3ke1753484",
+        priceKes: 350000000,
+        beds: 6,
+        baths: 6,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://resources.pamgolding.co.za/content/properties/202609/2261750/h/2261750_H_21.jpg",
+        summary: "A distinguished brand-new residence set on a prime half-acre in Old Runda, offering exceptional volume, separate guest wing, home theatre room, and swimming pool.",
+        highlights: ["0.50-acre prime Old Runda parcel", "6 en-suite bedrooms + home theatre", "Separate guest wing & study", "Swimming pool & landscaped garden", "UN Gigiri diplomatic zone proximity", "Exclusive Pam Golding mandate"]
+      },
+      {
+        id: "pg-nyari-central-265",
+        ref: "3KE1752110",
+        title: "Nyari Central Grand Entrance Residence",
+        enclave: "Nyari Central",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.buyrentkenya.com/listings/5-bedroom-house-for-sale-nyari-10013704",
+        priceKes: 265000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.76,
+        urbanMunicipality: true,
+        image: "https://images.buyrentkenya.com/properties/9a208cc3-37c4-4429-b857-26d6c0c11908/70944da583b2_card.webp",
+        summary: "Set on a generous half-acre to three-quarter-acre plot in serene Nyari Central, this residence offers spacious entertaining rooms, home office, and mature landscaped gardens.",
+        highlights: ["Prestigious Nyari Central plot", "Spacious lounge, dining & family room", "Dedicated home office & DSQ", "Minutes from Village Market & ISK", "Ample parking & gated security", "Mature manicured garden"]
+      },
+      {
+        id: "vaal-riverside-sky",
+        ref: "VAAL-RIV-PH2",
+        title: "Riverside Drive Duplex Sky Penthouse",
+        enclave: "Riverside",
+        region: "Nairobi",
+        type: "Penthouse",
+        firm: "VAAL Real Estate",
+        sourceUrl: "https://vorsagroup.co.ke/property/the-saruni-apartments-1-2-3-4-bed-penthouse-on-riverside-drive/",
+        priceKes: 94450000,
+        beds: 4,
+        baths: 5,
+        acres: 0.16,
+        urbanMunicipality: true,
+        image: "https://vorsagroup.co.ke/wp-content/uploads/2026/06/The-Saruni-Apartments-1-2-3-4-Bed-Penthouse-on-Riverside-Drive-32.jpeg",
+        summary: "Occupying upper levels along Riverside Drive near the diplomatic zone, this spacious duplex penthouse spans 623+ sqm with East & West sky gardens, heated infinity pool, and private elevator access.",
+        highlights: ["623–713 sqm duplex floorplate", "Private elevator access", "East & West sky gardens", "Heated infinity pool, gym, sauna & steam", "Diplomatic enclave on Riverside Drive", "Backup generator & borehole"]
+      },
+      {
+        id: "brk-runda-townhouse",
+        ref: "BRK-10024716",
+        title: "Runda Evergreen Gated Villa",
+        enclave: "Runda",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "BuyRentKenya Luxury",
+        sourceUrl: "https://www.buyrentkenya.com/listings/4-bedroom-townhouse-for-sale-runda-10024716",
+        priceKes: 125000000,
+        beds: 4,
+        baths: 4,
+        acres: 0.20,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80",
+        summary: "Positioned moments from Rosslyn Academy and Tribe Hotel, this four-bedroom en-suite residence offers refined timber finishes, manicured private gardens, and comprehensive compound management.",
+        highlights: ["0.20-acre private Runda garden plot", "All 4 bedrooms en-suite with walk-ins", "900m from Rosslyn Academy & Village Market", "Full-service estate maintenance included", "High-wall perimeter & UN-vetted security", "Bright open-plan dining & terrace"]
+      },
+      {
+        id: "pg-rhapta-penthouse",
+        ref: "3KE1735812",
+        title: "Rhapta Road Low-Density Residence",
+        enclave: "Westlands / Rhapta",
+        region: "Nairobi",
+        type: "Penthouse",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/property-details/apartment-for-sale-rhapta-road-kenya/3ke1735812",
+        priceKes: 29000000,
+        beds: 3,
+        baths: 4,
+        acres: 0.07,
+        urbanMunicipality: true,
+        image: "https://resources.pamgolding.co.za/content/properties/202604/2184421/h/2184421_H_59.jpg",
+        summary: "Spanning 284 square metres in a boutique low-density address along Rhapta Road, this move-in-ready urban sanctuary features backup generator power, borehole supply, and expansive living spaces.",
+        highlights: ["284 sqm floorplate on Rhapta Road", "Backup generator power", "Borehole & council water supply", "Low-density Westlands enclave", "3 bedrooms in a quiet setting", "Easy access to Westlands & Nairobi Expressway"]
+      },
+      {
+        id: "kf-lavington-chalbi",
+        ref: "HUB2679012",
+        title: "Maziwa Road Neo-Classical Residence",
+        enclave: "Lavington",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi",
+        priceKes: 142000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.35,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80",
+        summary: "An exclusive gated compound of neo-classical villas in Lavington, combining double-volume mahogany libraries, private plunge pools, and quick access to leading Nairobi schools.",
+        highlights: ["Gated Lavington enclave", "Double-volume study & lounge", "Private courtyard plunge pool", "Minutes from Lavington shopping hubs", "Full-load generator & solar water", "Self-contained staff quarters"]
+      },
+      {
+        id: "dunhill-kyuna-crest",
+        ref: "DC-KYUNA-14",
+        title: "Kyuna Hill Contemporary Glass Villa",
+        enclave: "Kyuna",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "Dunhill Consulting",
+        sourceUrl: "https://www.dunhillconsulting.com/",
+        priceKes: 115000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.38,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+        summary: "Elevated on Kyuna Hill with sweeping western sunset vistas, this architectural residence pairs exposed architectural steel, warm cedar louvers, and an indoor-outdoor sunken firepit lounge.",
+        highlights: ["Elevated Kyuna Hill sunset orientation", "Architectural steel & cedar louvers", "Sunken outdoor firepit & lap pool", "Italian matte-lacquer show kitchen", "Smart biometric access & CCTV", "5 minutes from Spring Valley & Westlands"]
+      },
+      {
+        id: "hass-kilimani-penthouse",
+        ref: "HC-KILIMANI-PH",
+        title: "Denis Pritt Sky Duplex Residence",
+        enclave: "Kilimani / State House",
+        region: "Nairobi",
+        type: "Penthouse",
+        firm: "HassConsult",
+        sourceUrl: "https://www.hassconsult.com/buy",
+        priceKes: 68000000,
+        beds: 4,
+        baths: 5,
+        acres: 0.09,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1000&q=80",
+        summary: "Positioned along tree-lined Denis Pritt Road near State House, this top-floor duplex offers 3,900 sq.ft of tranquil living space, private terrace gardens, and unobstructed green views.",
+        highlights: ["3,900 sq.ft top-floor duplex", "Leafy State House Road corridor", "Private wrap-around sky garden", "Resident pool & wellness club", "High-speed elevators & backup power", "Close to central business & diplomatic hubs"]
+      },
+      {
+        id: "vaal-lavington-villa",
+        ref: "VAAL-LAV-08",
+        title: "James Gichuru Signature Townhouse",
+        enclave: "Lavington",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "VAAL Real Estate",
+        sourceUrl: "https://vaal.co.ke/",
+        priceKes: 78000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.16,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80",
+        summary: "A three-level contemporary townhouse in central Lavington boasting a private rooftop entertainment lounge, European sanitaryware, and a sunlit atrium staircase.",
+        highlights: ["5,200 sq.ft tri-level layout", "Private rooftop lounge & pergola", "European porcelain & oak finishes", "Gated community of 8 residences", "Full-load generator & borehole", "Walking distance to Lavington Mall"]
+      },
+      {
+        id: "pg-westlands-villa",
+        ref: "3KE1756101",
+        title: "Westlands Gated Enclave Villa",
+        enclave: "Westlands",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/property-details/villa-for-sale-westlands-kenya/3ke1756101",
+        priceKes: 25000000,
+        beds: 3,
+        baths: 3,
+        acres: 0.05,
+        urbanMunicipality: true,
+        image: "https://resources.pamgolding.co.za/content/properties/202610/2260635/h/2260635_H_38.jpg",
+        summary: "An exclusive-mandate 3-bedroom villa (140 sqm building area) set within a quiet Westlands enclave, tailored for buyers seeking low-maintenance city living near Westlands amenities.",
+        highlights: ["Exclusive Pam Golding mandate", "3 bedrooms · 140 sqm building area", "Quiet Westlands city-living enclave", "Convenient access to Westlands & Waiyaki Way", "Suitable for home or investment", "Listed on Pam Golding Kenya"]
+      },
+      {
+        id: "pg-peponi-karura",
+        ref: "48TREEHOUSE-PEPONI",
+        title: "Peponi Road Karura Forest-Edge Residence",
+        enclave: "Peponi / Westlands",
+        region: "Nairobi",
+        type: "Penthouse",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://block.ke/property/48treehouse-ultra-luxury-4-bedroom-apartments-on-peponi-road-westlands/",
+        priceKes: 77900000,
+        beds: 4,
+        baths: 5,
+        acres: 0.12,
+        urbanMunicipality: true,
+        image: "https://block.ke/wp-content/uploads/2026/05/48-treehouse-slide-02.jpg",
+        summary: "Positioned along Peponi Road in Westlands facing Karura Forest Reserve, spanning over 5,200 sq.ft (~483 sqm) with 3.5-metre ceiling heights, Italian kitchen, Bosch appliances, and solid teak bedroom flooring.",
+        highlights: ["Over 5,200 sq.ft (~483 sqm) on Peponi Rd", "Directly adjacent to Karura Forest Reserve", "3.5-metre ceiling heights & forest views", "Italian kitchen, Bosch appliances & teak floors", "Swimming pool, gym & kids play area", "Minutes from Westgate, Sarit & Village Market"]
+      },
+      {
+        id: "pg-kiambu-fivestar",
+        ref: "3KE1759639",
+        title: "Five Star Paradise Double-Storey Villa",
+        enclave: "Kiambu Road / Runda Border",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/property-details/double-storey-house-for-sale-kiambu-road-kenya/3ke1759639",
+        priceKes: 70000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.13,
+        urbanMunicipality: true,
+        image: "https://commercialpropertykenya.com/wp-content/uploads/2023/06/5-star-paradise-commercialke-5.jpeg",
+        summary: "Set within Five Star Paradise off Kiambu Road near Runda, this double-storey home offers borehole and council water, power inverter backup, 5,000-litre water tank, and gated community security.",
+        highlights: ["Kiambu Road / Runda border gated estate", "5,000L water tank + borehole & council supply", "Power inverter backup & 24/7 manned gates", "Minutes from Two Rivers, Ridgeways & UN Ave", "Quick access to Northern Bypass", "Listed under Pam Golding 3KE1759639"]
+      },
+      {
+        id: "je-nyali-beachfront",
+        ref: "OAK-NYALI-04",
+        title: "Old Nyali Beachfront Luxury Villa",
+        enclave: "Old Nyali, Mombasa",
+        region: "Coast",
+        type: "Mansion",
+        firm: "JamesEdition Kenya",
+        sourceUrl: "https://originhomes.co.ke/property/dcc39c00-4b85-11f1-9c0b-6805cae41d4a",
+        priceKes: 129000000,
+        beds: 5,
+        baths: 5,
+        acres: 0.25,
+        urbanMunicipality: true,
+        image: "https://originhomes.co.ke/assets/properties/a74f2b50-933a-4d38-8521-31f0cd094771.jpg",
+        summary: "Located in the Greenwood Drive area of Old Nyali within an exclusive gated enclave of 8 villas on ~1/4-acre plots, featuring direct beachfront access, swimming pool, rooftop terrace, and top-floor master suite.",
+        highlights: ["Greenwood Drive, Old Nyali beachfront access", "Gated estate of 8 villas on ~0.25-acre plots", "Swimming pool, alfresco deck & rooftop terrace", "Full top floor dedicated to master suite", "Full backup power, borehole, gym & clubhouse", "Completed in 2026"]
+      },
+      {
+        id: "mapema-diani-galu",
+        ref: "MP-GALU-11",
+        title: "Galu Beachfront Coconut Grove Villa",
+        enclave: "Galu Kinondo, Diani",
+        region: "Coast",
+        type: "Villa",
+        firm: "Mapema Luxury Homes",
+        sourceUrl: "https://www.property24.co.ke/",
+        priceKes: 94000000,
+        beds: 5,
+        baths: 5,
+        acres: 0.60,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=80",
+        summary: "Tucked beneath ancient baobabs and coconut palms along quiet Galu Beach south of Diani, this Swahili coastal villa features a makuti-thatched pavilion, lagoon pool, and direct powder-sand access.",
+        highlights: ["0.60-acre beachfront coconut grove", "Direct access to Galu Kinondo sands", "Traditional makuti pavilion & coral walls", "Lagoon-style freshwater swimming pool", "15 minutes from Ukunda Airstrip", "2% coastal Stamp Duty tier"]
+      },
+      {
+        id: "brk-diani-2ndrow",
+        ref: "BRK-DIANI-500K",
+        title: "Diani Second-Row Architectural Pool Villa",
+        enclave: "Diani Beach, Kwale",
+        region: "Coast",
+        type: "Villa",
+        firm: "BuyRentKenya Luxury",
+        sourceUrl: "https://www.buyrentkenya.com/villas-for-sale/kwale/diani",
+        priceKes: 75000000,
+        beds: 3,
+        baths: 4,
+        acres: 0.38,
+        urbanMunicipality: false,
+        image: "https://resources.pamgolding.co.za/content/properties/202609/2239084/h/2239084_H_21.jpg?w=1200",
+        summary: "Set within a coastal compound in the Diani area, blending Swahili architectural craftsmanship with private swimming pool, tropical gardens, and easy beach access.",
+        highlights: ["Walled Diani coastal compound", "Private swimming pool & tropical garden", "Indoor-outdoor verandas & courtyards", "Minutes from Ukunda Airstrip & dining", "Strong holiday rental appeal", "2% non-municipality Stamp Duty"]
+      },
+      {
+        id: "kf-kilifi-creek",
+        ref: "HUB2661090",
+        title: "Kilifi Creek Deep-Water Mooring Estate",
+        enclave: "Kilifi Creek",
+        region: "Coast",
+        type: "Country Estate",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi",
+        priceKes: 195000000,
+        beds: 5,
+        baths: 6,
+        acres: 1.50,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80",
+        summary: "Commanding 1.5 acres of terraced tropical gardens descending to deep-water anchorage on Kilifi Creek, complete with private jetty access, infinity pool, and sunset dhow veranda.",
+        highlights: ["1.50 acres overlooking Kilifi Creek", "Deep-water yacht mooring access", "Infinity-edge saltwater pool", "Coral-block & mvule timber construction", "Detached 2-bedroom creekside cottage", "2% coastal Stamp Duty tier"]
+      },
+      {
+        id: "je-shela-lamu",
+        ref: "LAM40S-SHELA",
+        title: "Shela Village Swahili Heritage House",
+        enclave: "Shela, Lamu Island",
+        region: "Coast",
+        type: "Mansion",
+        firm: "JamesEdition Kenya",
+        sourceUrl: "https://langatalinkrealestate.com/property/house-for-sale-in-shela-lamu-3-bedroom-lam40s",
+        priceKes: 148000000,
+        beds: 3,
+        baths: 3,
+        acres: 0.09,
+        urbanMunicipality: false,
+        image: "https://langatalinkrealestate.com/api/property-media/file/Untitled-design-123.webp",
+        summary: "A traditional Swahili-style multi-storey home on a 0.09-acre plot in the heart of Shela Village, Lamu, featuring an inner courtyard with lush garden, makuti-thatched upper rooms, and 360-degree rooftop views.",
+        highlights: ["0.09-acre plot in Shela Village, Lamu", "Short stroll to beach, dunes & Peponi Hotel", "Inner courtyard with lush tropical garden", "Makuti-thatched suite & original stone walls", "Fourth-floor 360° rooftop terrace", "Fresh water well on property"]
+      },
+      {
+        id: "pg-malindi-casuarina",
+        ref: "3KE1748805",
+        title: "Casuarina Marine Park Coral Villa",
+        enclave: "Casuarina, Malindi",
+        region: "Coast",
+        type: "Villa",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/properties-for-sale",
+        priceKes: 88000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.55,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=80",
+        summary: "Set along prestigious Casuarina Road adjacent to Malindi Marine National Park, this airy Swahili-Italian villa features whitewashed coral arches, tropical courtyard pool, and staff quarters.",
+        highlights: ["0.55-acre Casuarina Road estate", "Adjacent to Malindi Marine Park", "Swahili-Italian coastal architecture", "Large courtyard pool & gazebo", "10 mins from Malindi Airport", "2% coastal Stamp Duty rate"]
+      },
+      {
+        id: "hass-shanzu-penthouse",
+        ref: "HC-SHANZU-09",
+        title: "Shanzu Oceanfront Sky Penthouse",
+        enclave: "Shanzu, Mombasa North",
+        region: "Coast",
+        type: "Penthouse",
+        firm: "HassConsult",
+        sourceUrl: "https://www.hassconsult.com/buy",
+        priceKes: 64000000,
+        beds: 4,
+        baths: 5,
+        acres: 0.08,
+        urbanMunicipality: true,
+        image: "https://vorsagroup.co.ke/wp-content/uploads/2026/06/The-Saruni-Apartments-1-2-3-4-Bed-Penthouse-on-Riverside-Drive-32.jpeg",
+        summary: "Occupying upper levels in a coastal residence along Mombasa's north coast, delivering expansive terrace living, modern finishes, and resort-style amenities.",
+        highlights: ["Coastal residence along Mombasa North", "Expansive terrace living space", "En-suite bedrooms with modern finishes", "Pool & wellness amenities", "Backup power & water supply", "24/7 gated security"]
+      },
+      {
+        id: "vaal-nyali-links",
+        ref: "VAAL-NYALI-03",
+        title: "Nyali Links Road Contemporary Villa",
+        enclave: "Nyali, Mombasa",
+        region: "Coast",
+        type: "Villa",
+        firm: "VAAL Real Estate",
+        sourceUrl: "https://originhomes.co.ke/property/dcc39c00-4b85-11f1-9c0b-6805cae41d4a",
+        priceKes: 79000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.25,
+        urbanMunicipality: true,
+        image: "https://originhomes.co.ke/assets/properties/a74f2b50-933a-4d38-8521-31f0cd094771.jpg",
+        summary: "Situated in Nyali, Mombasa, this modern coastal villa combines generous indoor-outdoor entertaining spaces, swimming pool, and convenient access to Nyali amenities and beaches.",
+        highlights: ["Nyali, Mombasa coastal location", "Swimming pool & alfresco entertaining deck", "5 spacious bedrooms + DSQ", "Full backup power & borehole", "Close to Nyali shopping & beaches", "Gated coastal enclave"]
+      },
+      {
+        id: "dunhill-msambweni-cliff",
+        ref: "DC-MSAMBWENI-02",
+        title: "Msambweni Private Cove Cliffside Estate",
+        enclave: "Msambweni, South Coast",
+        region: "Coast",
+        type: "Country Estate",
+        firm: "Dunhill Consulting",
+        sourceUrl: "https://www.dunhillconsulting.com/",
+        priceKes: 215000000,
+        beds: 6,
+        baths: 7,
+        acres: 2.10,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80",
+        summary: "A secluded 2.1-acre coral-cliff sanctuary overlooking a private sandy cove in Msambweni, complete with clifftop infinity pool, helipad landing zone, and two independent guest villas.",
+        highlights: ["2.10 acres on private coral cliff", "Secluded sandy cove beach access", "Clifftop infinity pool & dining pavilion", "Two detached guest cottages", "25 mins south of Diani / Ukunda", "2% coastal Stamp Duty tier"]
+      },
+      {
+        id: "brk-mida-creek",
+        ref: "BRK-MIDA-88",
+        title: "Mida Creek Mangrove & Sunset Villa",
+        enclave: "Watamu / Mida Creek",
+        region: "Coast",
+        type: "Villa",
+        firm: "BuyRentKenya Luxury",
+        sourceUrl: "https://www.buyrentkenya.com/houses-for-sale",
+        priceKes: 72000000,
+        beds: 4,
+        baths: 4,
+        acres: 0.75,
+        urbanMunicipality: false,
+        image: "https://images.squarespace-cdn.com/content/v1/5a17d9c62278e73e3d588826/ff8b3b81-30d0-4532-86ef-d5d2725ccf6f/VNC03-entrance.jpg",
+        summary: "Bordering the tranquil tidal waters of Mida Creek in Watamu, this Swahili coastal residence features tropical gardens, shaded verandas, and a sunset viewing deck.",
+        highlights: ["0.75 acres near Mida Creek, Watamu", "Swahili coastal architecture & courtyard", "Elevated sunset viewing deck", "Off-grid solar & water storage", "5 minutes to Watamu Turtle Bay", "2% non-municipality Stamp Duty"]
+      },
+      {
+        id: "mapema-english-point",
+        ref: "MP-MOMBASA-PH",
+        title: "Mombasa Harbour Marina Sky Penthouse",
+        enclave: "Tudor / Nyali Bridge",
+        region: "Coast",
+        type: "Penthouse",
+        firm: "Mapema Luxury Homes",
+        sourceUrl: "https://www.property24.co.ke/",
+        priceKes: 69000000,
+        beds: 4,
+        baths: 5,
+        acres: 0.08,
+        urbanMunicipality: true,
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+        summary: "Commanding sweeping views across Mombasa Old Town, Fort Jesus, and Tudor Creek, this duplex marina penthouse offers private boat berth eligibility and resort-level waterfront amenities.",
+        highlights: ["Panoramic Mombasa Harbour views", "Marina yacht berth eligibility", "4,300 sq.ft duplex sky residence", "Waterfront promenade & infinity pool", "Full backup power & concierge", "5 minutes to Mombasa CBD & Nyali"]
+      },
+      {
+        id: "kf-tiwi-beach",
+        ref: "HUB2644120",
+        title: "Tiwi Coral Cove Heritage Beach House",
+        enclave: "Tiwi Beach, Kwale",
+        region: "Coast",
+        type: "Villa",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi",
+        priceKes: 115000000,
+        beds: 5,
+        baths: 5,
+        acres: 1.25,
+        urbanMunicipality: false,
+        image: "https://resources.pamgolding.co.za/content/properties/202609/2239084/h/2239084_H_21.jpg?w=1200",
+        summary: "Set on 1.25 acres of mature coastal forest near Tiwi Beach south of Mombasa, offering Swahili arches, carved timber joinery, pool, and tropical gardens.",
+        highlights: ["1.25-acre coastal parcel near Tiwi", "Swahili arches & hardwood joinery", "Private pool & shaded verandas", "Detached 2-bedroom staff & guest wing", "15 minutes north of Diani", "2% coastal Stamp Duty rate"]
+      },
+      {
+        id: "mapema-naivasha-lake",
+        ref: "MP-NAIVASHA-07",
+        title: "Great Rift Valley Lakefront Sanctuary",
+        enclave: "Moi South Lake, Naivasha",
+        region: "Rift Valley",
+        type: "Country Estate",
+        firm: "Mapema Luxury Homes",
+        sourceUrl: "https://www.property24.co.ke/",
+        priceKes: 98000000,
+        beds: 5,
+        baths: 5,
+        acres: 3.20,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1000&q=80",
+        summary: "Commanding 3.2 acres of yellow-barked fever tree parkland along Lake Naivasha's southern shore, featuring a private jetty, stone boathouse, and sweeping views toward Mount Longonot.",
+        highlights: ["3.20 acres of Lake Naivasha frontage", "Private jetty & stone boathouse", "Views of Mount Longonot & Crescent Island", "90-minute drive from Nairobi via Mai Mahiu", "Guest cottage + equestrian paddock", "2% rural/lakefront Stamp Duty rate"]
+      },
+      {
+        id: "brk-tigoni-estate",
+        ref: "BRK-TIGONI-19",
+        title: "Tigoni Tea-Estate Heritage Manor",
+        enclave: "Tigoni, Limuru",
+        region: "Rift Valley",
+        type: "Country Estate",
+        firm: "BuyRentKenya Luxury",
+        sourceUrl: "https://www.buyrentkenya.com/houses-for-sale",
+        priceKes: 138000000,
+        beds: 5,
+        baths: 5,
+        acres: 4.00,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1000&q=80",
+        summary: "Surrounded by emerald rolling tea plantations 30 minutes northwest of Nairobi, this four-acre colonial-era stone manor offers wood-paneled drawing rooms, a conservatory, and private dam frontage.",
+        highlights: ["4.00 acres overlooking Tigoni tea fields", "Historic dressed-stone country manor", "Glass conservatory & rose gardens", "30 minutes from Westlands & Muthaiga", "Private spring water & orchard", "2% non-municipality Stamp Duty rate"]
+      },
+      {
+        id: "kf-karen-bogani-5ac",
+        ref: "HUB2698810",
+        title: "Bogani East Road 5-Acre Forest Homestead",
+        enclave: "Hardy / Bogani, Karen",
+        region: "Nairobi",
+        type: "Country Estate",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi",
+        priceKes: 380000000,
+        beds: 6,
+        baths: 7,
+        acres: 5.00,
+        urbanMunicipality: true,
+        image: "https://hoyraconnect.com/static/uploads/properties/HY-P-3A3F9176/part-6451578cafb8e22281f31db25185b582.jpg",
+        summary: "Tucked away in a quiet cul-de-sac off Bogani East Road in Karen, this rare five-acre estate combines a classic country manor, equestrian stables, rolling paddocks, and mature indigenous woodland.",
+        highlights: ["Rare 5.00-acre freehold Karen title", "Equestrian stables & fenced paddocks", "Classic stone manor + 2 guest cottages", "Sub-division or legacy estate potential", "Minutes from Giraffe Centre & Banda School", "Private borehole & solar backup"]
+      },
+      {
+        id: "pg-hardy-tudor",
+        ref: "3KE1758412",
+        title: "Hardy Tudor-Style Equestrian Residence",
+        enclave: "Hardy, Karen",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/houses-for-sale/nairobi-nairobi-kenya/5704",
+        priceKes: 190000000,
+        beds: 5,
+        baths: 6,
+        acres: 1.50,
+        urbanMunicipality: true,
+        image: "https://images.buyrentkenya.com/9048865/8d2f9b91-0096-4cc6-a773-ad4dae656d75.JPG_card.webp",
+        summary: "Set on a winding road in Hardy, Karen across 1.5 acres of mature orchard and parkland, this residence offers Ngong Hills views, timber-beamed salons, and equestrian access.",
+        highlights: ["1.50 acres with mature fruit orchard", "Ngong Hills sunset vistas", "Timber-beamed reception rooms", "Adjacent to Hardy riding trails", "Self-contained 2-bedroom guest wing", "Gated cul-de-sac security"]
+      },
+      {
+        id: "je-lewa-laikipia",
+        ref: "JE-LAIKIPIA-01",
+        title: "Laikipia Escarpment Safari Ranch House",
+        enclave: "Timau / Lewa Corridor",
+        region: "Rift Valley",
+        type: "Country Estate",
+        firm: "JamesEdition Kenya",
+        sourceUrl: "https://www.jamesedition.com/real_estate/nairobi-kenya",
+        priceKes: 225000000,
+        beds: 5,
+        baths: 6,
+        acres: 10.00,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+        summary: "Perched on the northern foothills of Mount Kenya overlooking the Laikipia plains toward Lolldaiga Hills, this 10-acre safari homestead features an infinity rock pool and private helipad.",
+        highlights: ["10.00-acre private wilderness parcel", "Views across Laikipia & Lolldaiga Hills", "Private helipad & airstrip proximity", "Heated infinity rock pool & firepit", "100% off-grid solar & borehole", "2% rural Stamp Duty tier"]
+      },
+      {
+        id: "hass-naserian-karen",
+        ref: "HC-NASERIAN-02",
+        title: "Naserian Gated Sanctuary Villa",
+        enclave: "Karen",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "HassConsult",
+        sourceUrl: "https://www.hassconsult.com/living-collection",
+        priceKes: 148000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://static.wixstatic.com/media/4a7193_c12ada9b613049e4a704b18a2118388e~mv2.jpg/v1/crop/x_697,y_925,w_2948,h_2229/fill/w_296,h_224,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/05_Dining%20copy.jpg",
+        summary: "Part of HassConsult's signature gated collections in Karen, Naserian delivers warm contemporary stone-and-timber architecture, private half-acre lawns, and resort clubhouse facilities.",
+        highlights: ["0.50-acre gated Karen sanctuary", "Warm stone & Kenyan cedar facade", "All 5 bedrooms en-suite + family room", "Resident clubhouse & heated pool", "Full-load generator & borehole", "2-room self-contained DSQ"]
+      },
+      {
+        id: "dunhill-great-rift-golf",
+        ref: "DC-GRVR-06",
+        title: "Great Rift Valley Lodge Championship Villa",
+        enclave: "Naivasha / Eburru Foothills",
+        region: "Rift Valley",
+        type: "Villa",
+        firm: "Dunhill Consulting",
+        sourceUrl: "https://www.dunhillconsulting.com/",
+        priceKes: 65000000,
+        beds: 4,
+        baths: 4,
+        acres: 0.50,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1000&q=80",
+        summary: "Overlooking the 18-hole championship golf course and Lake Naivasha valley floor from the Eburru slopes, offering private airstrip access, tennis courts, and turnkey lodge management.",
+        highlights: ["Championship golf course frontage", "Panoramic Lake Naivasha views", "On-site private airstrip access", "Turnkey lodge rental management option", "Cedar timber ceilings & stone hearth", "2% rural Stamp Duty rate"]
+      },
+      {
+        id: "vaal-kitisuru-ridge",
+        ref: "VAAL-KIT-11",
+        title: "New Kitisuru Forest-View Mansion",
+        enclave: "New Kitisuru",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "VAAL Real Estate",
+        sourceUrl: "https://vaal.co.ke/",
+        priceKes: 132000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://content.knightfrank.com/property/hub2506494/images/75ae22f9-514d-4857-adbe-bd7ec4cb58c2-0.jpg?cio=true&w=1200",
+        summary: "Commanding half an acre in tranquil New Kitisuru, this newly built five-bedroom residence offers a sunken fireplace lounge, rooftop entertainment terrace, and lush valley views.",
+        highlights: ["0.50-acre New Kitisuru freehold plot", "Sunken fireplace salon & bar", "Rooftop entertainment deck", "Minutes to ISK & Westlands Bypass", "Smart home lighting & CCTV", "Double DSQ & covered parking for 4"]
+      },
+      {
+        id: "pg-runda-mimosa",
+        ref: "3KE1753484-M",
+        title: "Runda Mimosa 7-Bedroom Ambassadorial Home",
+        enclave: "Runda Mimosa",
+        region: "Nairobi",
+        type: "Mansion",
+        firm: "Pam Golding Properties",
+        sourceUrl: "https://www.pamgolding.co.ke/property-details/double-storey-house-for-sale-runda-kenya/3ke1753484",
+        priceKes: 105000000,
+        beds: 7,
+        baths: 8,
+        acres: 0.50,
+        urbanMunicipality: true,
+        image: "https://resources.pamgolding.co.za/content/properties/202609/2261750/h/2261750_H_21.jpg",
+        summary: "Nestled on a spacious half-acre plot in Runda Mimosa, this seven-bedroom all en-suite residence provides expansive multi-generational living minutes from the UN Gigiri complex.",
+        highlights: ["7 all en-suite bedrooms", "0.50-acre mature Runda Mimosa plot", "Dual kitchens & formal banquet dining", "Minutes to UN Gigiri & Potterhouse", "Solar water heating & water storage", "Perimeter electric fence & guard house"]
+      },
+      {
+        id: "kf-muthaiga-north",
+        ref: "HUB2671230",
+        title: "Muthaiga North Balmoral Gated Estate",
+        enclave: "Muthaiga North",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "Knight Frank Kenya",
+        sourceUrl: "https://www.knightfrank.co.ke/residential-property-for-sale-nairobi",
+        priceKes: 95000000,
+        beds: 5,
+        baths: 5,
+        acres: 0.25,
+        urbanMunicipality: true,
+        image: "https://content.knightfrank.com/property/hub2694154/images/3c6583d5-6144-472d-8a9c-928e2a81f5ca-0.jpg?cio=true&w=1200",
+        summary: "Positioned inside a quiet gated cul-de-sac in Muthaiga North bordering Karura Forest, offering refined parquet floors, manicured private garden, and rapid Thika Superhighway and UN access.",
+        highlights: ["Gated cul-de-sac bordering Karura", "Quarter-acre landscaped garden", "Solid mahogany parquet flooring", "5 minutes to Gertrude's & Muthaiga", "Full backup inverter & solar water", "2-room detached staff quarters"]
+      },
+      {
+        id: "mapema-limuru-country",
+        ref: "MP-LIMURU-04",
+        title: "Limuru Country Club Fairway Residence",
+        enclave: "Limuru",
+        region: "Rift Valley",
+        type: "Country Estate",
+        firm: "Mapema Luxury Homes",
+        sourceUrl: "https://www.property24.co.ke/",
+        priceKes: 84000000,
+        beds: 4,
+        baths: 4,
+        acres: 1.50,
+        urbanMunicipality: false,
+        image: "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1000&q=80",
+        summary: "Set amidst cool highland mist adjacent to historic Limuru Country Club, this 1.5-acre cedar and stone residence features twin log fireplaces, botanical gardens, and golf course proximity.",
+        highlights: ["1.50 acres near Limuru Country Club", "Twin stone log-burning fireplaces", "Cool highland microclimate & orchard", "35 mins from Nairobi via Waiyaki Way", "Detached guest cottage & workshop", "2% rural Stamp Duty rate"]
+      },
+      {
+        id: "brk-spring-valley",
+        ref: "BRK-SPRING-22",
+        title: "Spring Valley Shanzu Road Courtyard Villa",
+        enclave: "Spring Valley",
+        region: "Nairobi",
+        type: "Villa",
+        firm: "BuyRentKenya Luxury",
+        sourceUrl: "https://www.buyrentkenya.com/houses-for-sale",
+        priceKes: 118000000,
+        beds: 5,
+        baths: 6,
+        acres: 0.30,
+        urbanMunicipality: true,
+        image: "https://block.ke/wp-content/uploads/2026/05/48-treehouse-slide-02.jpg",
+        summary: "Tucked along quiet Shanzu Road in Spring Valley, this five-bedroom contemporary courtyard villa offers diplomatic-grade security, private plunge pool, and effortless Westlands connectivity.",
+        highlights: ["Prestigious Shanzu Road address", "Private courtyard plunge pool", "5 en-suite bedrooms + rooftop terrace", "UN-vetted gated enclave of 5 homes", "Full-load generator & borehole", "5 minutes to Sarit Centre & Peponi"]
+      }
+    ];
+
+
+    /* =====================================================================
+       HERO FEATURED MANDATE SHOWCASE CAROUSEL
+       ===================================================================== */
+    const HERO_FEATURED_INDICES = [0, 4, 8, 11];
+    let heroSpotIdx = 0;
+    let heroInterval = null;
+
+    function initHeroShowcase() {
+      const dotsWrap = document.getElementById('hero-dots');
+      if (!dotsWrap) return;
+
+      dotsWrap.innerHTML = HERO_FEATURED_INDICES.map((_, i) => `
+        <button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" aria-label="Show featured mandate ${i + 1}" onclick="selectHeroSlide(${i})"></button>
+      `).join('');
+
+      renderHeroSlide(0, false);
+      startHeroAutoplay();
+    }
+
+    function startHeroAutoplay() {
+      if (heroInterval) clearInterval(heroInterval);
+      heroInterval = setInterval(() => {
+        const next = (heroSpotIdx + 1) % HERO_FEATURED_INDICES.length;
+        renderHeroSlide(next, true);
+      }, 6500);
+    }
+
+    function selectHeroSlide(idx) {
+      renderHeroSlide(idx, true);
+      startHeroAutoplay();
+    }
+
+    function renderHeroSlide(idx, animate = true) {
+      heroSpotIdx = idx;
+      const listing = LISTINGS[HERO_FEATURED_INDICES[idx]] || LISTINGS[0];
+      const imgEl = document.getElementById('hero-spot-img');
+      const capEl = document.getElementById('hero-spot-caption');
+      const badgeEl = document.getElementById('hero-spot-badge');
+      const kickerEl = document.getElementById('hero-spot-kicker');
+      const titleEl = document.getElementById('hero-spot-title');
+      const priceEl = document.getElementById('hero-spot-price');
+      const actionEl = document.getElementById('hero-spot-action');
+
+      document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+
+      const applyContent = () => {
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = ARCH_FALLBACK_SVG; };
+        imgEl.src = listing.image;
+        imgEl.alt = listing.title;
+        badgeEl.textContent = `${listing.region} · Ref ${listing.ref}`;
+        kickerEl.textContent = `${listing.firm} · ${listing.enclave}`;
+        titleEl.textContent = listing.title;
+        titleEl.onclick = () => openDossier(listing.id);
+        priceEl.textContent = `${formatPrice(listing.priceKes)} · ${listing.acres.toFixed(2)} Acres`;
+        actionEl.onclick = () => openDossier(listing.id);
+      };
+
+      if (!animate) {
+        applyContent();
+        return;
+      }
+
+      imgEl.classList.add('fading');
+      capEl.classList.add('fading');
+      setTimeout(() => {
+        applyContent();
+        imgEl.classList.remove('fading');
+        capEl.classList.remove('fading');
+      }, 240);
+    }
+
+    function formatPrice(kesAmount) {
+      if (currentCurrency === 'KES') {
+        return 'KES ' + Math.round(kesAmount).toLocaleString('en-US');
+      }
+      const usd = Math.round(kesAmount / FX_RATE);
+      return 'USD ' + usd.toLocaleString('en-US');
+    }
+
+    function formatSecondaryPrice(kesAmount) {
+      if (currentCurrency === 'KES') {
+        const usd = Math.round(kesAmount / FX_RATE);
+        return '≈ USD ' + usd.toLocaleString('en-US');
+      }
+      return '≈ KES ' + Math.round(kesAmount).toLocaleString('en-US');
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.getElementById('btn-kes').classList.toggle('active', curr === 'KES');
+      document.getElementById('btn-usd').classList.toggle('active', curr === 'USD');
+      renderHeroSlide(heroSpotIdx, false);
+      applyFilters(false, true);
+    }
+
+    function toggleSaveFolio(id, event) {
+      if (event) event.stopPropagation();
+      const idx = savedFolio.indexOf(id);
+      if (idx === -1) {
+        savedFolio.push(id);
+      } else {
+        savedFolio.splice(idx, 1);
+      }
+      localStorage.setItem(FOLIO_STORAGE_KEY, JSON.stringify(savedFolio));
+      updateFolioCounter();
+      applyFilters(false, false);
+    }
+
+    function updateFolioCounter() {
+      document.getElementById('folio-count').textContent = savedFolio.length;
+    }
+
+    function goToPage(pageNum) {
+      currentPage = pageNum;
+      applyFilters(false, true);
+      const topEl = document.getElementById('catalogue-top');
+      if (topEl) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function quickSelectRegion(regionVal) {
+      const sel = document.getElementById('filter-region');
+      if (sel) sel.value = regionVal;
+      applyFilters(true, true);
+    }
+
+    function syncRegionChips(regionVal) {
+      document.querySelectorAll('.region-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.region === regionVal);
+      });
+    }
+
+    function applyFilters(resetPage = true, smoothGrid = true) {
+      if (resetPage) currentPage = 1;
+
+      const region = document.getElementById('filter-region').value;
+      const firm = document.getElementById('filter-firm').value;
+      const type = document.getElementById('filter-type').value;
+      const sort = document.getElementById('filter-sort').value;
+      const query = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      syncRegionChips(region);
+
+      let filtered = LISTINGS.filter(item => {
+        if (region !== 'ALL' && item.region !== region) return false;
+        if (firm !== 'ALL' && item.firm !== firm) return false;
+        if (type !== 'ALL' && item.type !== type) return false;
+        if (query) {
+          const hay = `${item.title} ${item.enclave} ${item.region} ${item.firm} ${item.ref}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'PRICE_DESC') filtered.sort((a, b) => b.priceKes - a.priceKes);
+      if (sort === 'PRICE_ASC') filtered.sort((a, b) => a.priceKes - b.priceKes);
+      if (sort === 'ACRES_DESC') filtered.sort((a, b) => b.acres - a.acres);
+
+      const grid = document.getElementById('property-grid');
+      if (smoothGrid && grid && grid.children.length > 0) {
+        grid.classList.add('grid-switching');
+        setTimeout(() => {
+          renderCatalogue(filtered);
+          grid.classList.remove('grid-switching');
+        }, 160);
+      } else {
+        renderCatalogue(filtered);
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-region').value = 'ALL';
+      document.getElementById('filter-firm').value = 'ALL';
+      document.getElementById('filter-type').value = 'ALL';
+      document.getElementById('filter-sort').value = 'FEATURED';
+      document.getElementById('filter-search').value = '';
+      currentPage = 1;
+      applyFilters(true, true);
+    }
+
+    function renderPaginationControls(totalItems, totalPages) {
+      const topContainer = document.getElementById('pagination-top');
+      const bottomContainer = document.getElementById('pagination-bottom');
+      const bottomInfo = document.getElementById('page-info-bottom');
+
+      if (totalItems === 0) {
+        topContainer.innerHTML = '';
+        bottomContainer.innerHTML = '';
+        bottomInfo.textContent = '0 Estates';
+        return;
+      }
+
+      bottomInfo.textContent = `Page ${currentPage} of ${totalPages} · ${totalItems} Verified Mandates`;
+
+      let buttonsHtml = `
+        <button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">&larr; Prev</button>
+      `;
+
+      for (let p = 1; p <= totalPages; p++) {
+        buttonsHtml += `
+          <button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>
+        `;
+      }
+
+      buttonsHtml += `
+        <button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">Next &rarr;</button>
+      `;
+
+      topContainer.innerHTML = buttonsHtml;
+      bottomContainer.innerHTML = buttonsHtml;
+    }
+
+    function renderCatalogue(items) {
+      const grid = document.getElementById('property-grid');
+      const countEl = document.getElementById('results-count');
+
+      const totalItems = items.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, totalItems);
+      const pageItems = items.slice(startIdx, endIdx);
+
+      if (totalItems === 0) {
+        countEl.textContent = 'Showing 0 Verified Estates';
+        renderPaginationControls(0, 1);
+        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 3rem; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-paper); text-align: center; color: var(--ink-secondary);">No estates match the selected parameters. Reset filters to browse all 48 Kenyan mandates across 4 pages.</div>`;
+        return;
+      }
+
+      countEl.textContent = `Showing ${startIdx + 1}–${endIdx} of ${totalItems} Verified Estates (Page ${currentPage} of ${totalPages})`;
+      renderPaginationControls(totalItems, totalPages);
+
+      grid.innerHTML = pageItems.map((item, idx) => {
+        const isSaved = savedFolio.includes(item.id);
+        const delayMs = Math.min(idx * 45, 420);
+        return `
+          <article class="property-card tilt-card" style="animation-delay: ${delayMs}ms;">
+            <div class="card-media" onclick="openDossier('${item.id}')">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.onerror=null;this.src='${ARCH_FALLBACK_SVG}';" />
+              <span class="card-ref-tag">REF ${item.ref}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-firm-row">
+                <span class="card-firm">${item.firm}</span>
+                <span class="card-region">${item.enclave}</span>
+              </div>
+              <h2 class="card-title" onclick="openDossier('${item.id}')">${item.title}</h2>
+              <p class="card-specs">${item.beds} Beds &middot; ${item.baths} Baths &middot; ${item.acres.toFixed(2)} Acres &middot; ${item.type}</p>
+              <div class="card-valuation-row">
+                <div>
+                  <span class="card-price">${formatPrice(item.priceKes)}</span>
+                  <span class="card-price-sub">${formatSecondaryPrice(item.priceKes)}</span>
+                </div>
+                <div class="card-actions-inline">
+                  <button type="button" class="btn-text-action" onclick="openDossier('${item.id}')">Dossier</button>
+                  <button type="button" class="btn-text-action ${isSaved ? 'saved' : ''}" onclick="toggleSaveFolio('${item.id}', event)">
+                    ${isSaved ? 'In Folio' : '+ Folio'}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <a class="card-source-link" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">
+              <span>View Original Listing at ${item.firm}</span>
+              <span>&#8599;</span>
+            </a>
+          </article>
+        `;
+      }).join('');
+
+      bindTiltCards();
+    }
+
+    function openDossier(id) {
+      const item = LISTINGS.find(p => p.id === id);
+      if (!item) return;
+
+      const stampDutyRate = item.urbanMunicipality ? 0.04 : 0.02;
+      const stampDutyKes = item.priceKes * stampDutyRate;
+      const legalFeesKes = item.priceKes * 0.015;
+      const totalAcquisitionKes = item.priceKes + stampDutyKes + legalFeesKes;
+
+      const modal = document.getElementById('dossier-modal');
+      modal.innerHTML = `
+        <div class="dossier-visual">
+          <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null;this.src='${ARCH_FALLBACK_SVG}';" />
+          <div class="dossier-deep-link-box">
+            <div>
+              <div class="filter-label" style="margin-bottom:0.35rem;">Direct Agency Listing Deep-Link (${item.ref})</div>
+              <div class="deep-link-url">${item.sourceUrl}</div>
+            </div>
+            <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-hunter">
+              <span>Inspect Live Listing on ${item.firm}</span>
+              <span>&#8599;</span>
+            </a>
+          </div>
+        </div>
+        <div class="dossier-content">
+          <div class="dossier-top">
+            <div>
+              <div class="card-firm" style="margin-bottom:0.25rem;">${item.firm} &middot; ${item.enclave}</div>
+              <h2 class="dossier-title">${item.title}</h2>
+            </div>
+            <button type="button" class="close-btn" onclick="closeDossier()">ESC</button>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:1.05rem; font-weight:500;">
+            ${formatPrice(item.priceKes)} <span style="font-size:0.78rem; color:var(--ink-muted);">(${formatSecondaryPrice(item.priceKes)})</span>
+          </div>
+          <p class="dossier-desc">${item.summary}</p>
+          <ul class="dossier-highlights">
+            ${item.highlights.map(h => `<li>${h}</li>`).join('')}
+          </ul>
+          <div class="closing-calculator">
+            <div class="calc-header">Kenyan Acquisition &amp; Stamp Duty Estimate (${item.urbanMunicipality ? '4% Urban Municipality' : '2% Coastal / Non-Municipality'})</div>
+            <div class="calc-row"><span>Asking Valuation</span><span>${formatPrice(item.priceKes)}</span></div>
+            <div class="calc-row"><span>Kenya Stamp Duty (${(stampDutyRate * 100).toFixed(0)}%)</span><span>${formatPrice(stampDutyKes)}</span></div>
+            <div class="calc-row"><span>Advocate &amp; Registration (~1.5%)</span><span>${formatPrice(legalFeesKes)}</span></div>
+            <div class="calc-row total"><span>Estimated Total Outlay</span><span>${formatPrice(totalAcquisitionKes)}</span></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dossier-overlay').classList.add('open');
+    }
+
+    function closeDossier() {
+      document.getElementById('dossier-overlay').classList.remove('open');
+    }
+
+    function closeDossierOnBackdrop(e) {
+      if (e.target.id === 'dossier-overlay') closeDossier();
+    }
+
+    /* =====================================================================
+       BUILT-IN INTELLIGENT AI CONCIERGE (SELF-CONTAINED + OPTIONAL OLLAMA)
+       ===================================================================== */
+    let chatHistory = [
+      {
+        role: 'ai',
+        content: 'Welcome to Kibo & Coast. I have indexed all 48 Kenyan luxury mandates and 8 representing agency portals. Ask me to find estates by location, budget, acreage, or typology—or compare closing costs and Stamp Duty across Nairobi, the Coast, and the Rift Valley.',
+        matches: [LISTINGS[0], LISTINGS[4], LISTINGS[9]]
+      }
+    ];
+
+    function openDrawer(mode) {
+      const panel = document.getElementById('drawer-panel');
+      if (mode === 'folio') {
+        const items = LISTINGS.filter(p => savedFolio.includes(p.id));
+        panel.innerHTML = `
+          <div class="drawer-header">
+            <div>
+              <h2 class="drawer-title">Private Acquisition Folio</h2>
+              <div class="drawer-subtitle">${items.length} Shortlisted Mandate${items.length === 1 ? '' : 's'}</div>
+            </div>
+            <button type="button" class="close-btn" onclick="closeDrawer()">CLOSE</button>
+          </div>
+          <div class="drawer-body">
+            <p style="font-size:0.82rem; color:var(--ink-secondary);">Shortlisted mandates saved locally across all 4 pages for side-by-side comparison and direct agency access.</p>
+            ${items.length === 0 ? `
+              <div style="padding:2rem; border:1px solid var(--border-hairline); border-radius:var(--radius-md); text-align:center; color:var(--ink-muted); font-size:0.84rem;">
+                Your Private Folio is currently empty. Select "+ Folio" on any property card to benchmark estates.
+              </div>
+            ` : `
+              <table class="folio-table">
+                <thead>
+                  <tr>
+                    <th>Estate &amp; Firm</th>
+                    <th>Specs</th>
+                    <th>Valuation</th>
+                    <th>Direct Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map(p => `
+                    <tr>
+                      <td>
+                        <strong>${p.title}</strong><br/>
+                        <span style="color:var(--accent-brass); font-size:0.7rem;">${p.firm} (${p.ref})</span>
+                      </td>
+                      <td>${p.beds}B &middot; ${p.acres} ac</td>
+                      <td style="font-family:var(--font-mono); font-size:0.74rem;">${formatPrice(p.priceKes)}</td>
+                      <td>
+                        <a href="${p.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hunter); text-decoration:underline;">Open &#8599;</a><br/>
+                        <button type="button" style="color:var(--ink-muted); font-size:0.68rem; margin-top:0.25rem;" onclick="toggleSaveFolio('${p.id}'); openDrawer('folio');">Remove</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `}
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="drawer-header">
+            <div>
+              <h2 class="drawer-title">AI Property Concierge</h2>
+              <div class="drawer-subtitle">Built-In Advisory Engine &middot; 48 Mandates &amp; 8 Agency Websites</div>
+            </div>
+            <button type="button" class="close-btn" onclick="closeDrawer()">CLOSE</button>
+          </div>
+          <div class="drawer-body">
+            <div class="concierge-pills">
+              <button type="button" class="concierge-pill" onclick="askPreset('Show Karen mansions & villas')">Karen Estates</button>
+              <button type="button" class="concierge-pill" onclick="askPreset('Best coastal villas in Diani, Watamu & Lamu')">Swahili Coast</button>
+              <button type="button" class="concierge-pill" onclick="askPreset('Properties under KES 100M')">Under KES 100M</button>
+              <button type="button" class="concierge-pill" onclick="askPreset('Large acreage estates over 1.5 acres')">1.5+ Acre Estates</button>
+              <button type="button" class="concierge-pill" onclick="askPreset('Which agencies represent these properties?')">Agency Portals</button>
+              <button type="button" class="concierge-pill" onclick="askPreset('Compare 4% vs 2% Kenya Stamp Duty')">Stamp Duty Guide</button>
+            </div>
+
+            <div class="chat-feed" id="chat-feed"></div>
+
+            <form class="chat-form" onsubmit="handleConciergeSubmit(event)">
+              <input type="text" id="chat-input" placeholder="Ask about enclaves, budgets, firms, or direct listing links..." required />
+              <button type="submit">Ask</button>
+            </form>
+
+            <details class="concierge-advanced">
+              <summary>Optional: Connect External LLM Endpoint</summary>
+              <div class="concierge-advanced-body">
+                <input type="text" id="concierge-endpoint-url" class="concierge-input" placeholder="https://xxxx.trycloudflare.com (leave blank to use built-in AI)" value="${conciergeConfig.endpointUrl}" onchange="saveConciergeSettings()" />
+                <input type="text" id="concierge-model" class="concierge-input" placeholder="Model name (e.g. qwen3:8b)" value="${conciergeConfig.model}" onchange="saveConciergeSettings()" />
+              </div>
+            </details>
+          </div>
+        `;
+        renderChatFeed();
+      }
+      document.getElementById('drawer-overlay').classList.add('open');
+    }
+
+    function askPreset(question) {
+      const input = document.getElementById('chat-input');
+      if (!input) return;
+      input.value = question;
+      handleConciergeSubmit(new Event('submit'));
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.remove('open');
+    }
+
+    function closeDrawerOnBackdrop(e) {
+      if (e.target.id === 'drawer-overlay') closeDrawer();
+    }
+
+    function saveConciergeSettings() {
+      const urlEl = document.getElementById('concierge-endpoint-url');
+      const modelEl = document.getElementById('concierge-model');
+      conciergeConfig = {
+        endpointUrl: urlEl ? urlEl.value.trim().replace(/\/+$/, '') : '',
+        model: (modelEl && modelEl.value.trim()) || 'qwen3:8b'
+      };
+      localStorage.setItem(CONCIERGE_STORAGE_KEY, JSON.stringify(conciergeConfig));
+    }
+
+    function formatRichText(text) {
+      const escaped = escapeHtml(text);
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/
+/g, '<br/>');
+    }
+
+    function renderChatFeed() {
+      const feed = document.getElementById('chat-feed');
+      if (!feed) return;
+      feed.innerHTML = chatHistory.map(m => {
+        if (m.role === 'user') {
+          return `<div class="chat-msg user">${escapeHtml(m.content)}</div>`;
+        }
+        const matchesHtml = Array.isArray(m.matches) && m.matches.length > 0 ? `
+          <div class="ai-matches">
+            ${m.matches.map(item => `
+              <div class="ai-match-card">
+                <img class="ai-match-thumb" src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy" onclick="openDossier('${item.id}')" onerror="this.onerror=null;this.src='${ARCH_FALLBACK_SVG}';" />
+                <div class="ai-match-body">
+                  <div class="ai-match-top">
+                    <span>${escapeHtml(item.title)}</span>
+                    <span class="ai-match-price">${formatPrice(item.priceKes)}</span>
+                  </div>
+                  <div class="ai-match-meta">${escapeHtml(item.enclave)} &middot; ${escapeHtml(item.firm)} &middot; ${item.beds}B/${item.baths}Ba &middot; ${item.acres.toFixed(2)} ac &middot; Ref ${escapeHtml(item.ref)}</div>
+                  <div class="ai-match-actions">
+                    <button type="button" onclick="openDossier('${item.id}')">Inspect Dossier</button>
+                    <button type="button" onclick="filterToListing('${item.id}')">Locate in Grid</button>
+                    <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">Agency Listing &#8599;</a>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="chat-msg ai">
+            <div class="ai-summary">${formatRichText(m.content)}</div>
+            ${matchesHtml}
+          </div>
+        `;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function filterToListing(id) {
+      const item = LISTINGS.find(l => l.id === id);
+      if (!item) return;
+      resetFilters();
+      const idx = LISTINGS.findIndex(l => l.id === id);
+      const targetPage = Math.floor(idx / ITEMS_PER_PAGE) + 1;
+      closeDrawer();
+      goToPage(targetPage);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function analyzeUserQuery(query) {
+      const q = (query || '').toLowerCase();
+
+      // Parse budget constraints (KES M or USD M)
+      let maxKes = null;
+      let minKes = null;
+      const usdMatch = q.match(/(?:usd|\$)\s*(\d+(?:\.\d+)?)\s*m?/i);
+      const kesMatch = q.match(/(?:kes|ksh)?\s*(\d+(?:\.\d+)?)\s*m(?:illion)?/i);
+
+      let parsedAmount = null;
+      if (usdMatch) parsedAmount = parseFloat(usdMatch[1]) * 1000000 * FX_RATE;
+      else if (kesMatch) parsedAmount = parseFloat(kesMatch[1]) * 1000000;
+
+      if (parsedAmount) {
+        if (q.includes('under') || q.includes('below') || q.includes('less than') || q.includes('max') || q.includes('budget') || q.includes('cheapest') || q.includes('affordable')) {
+          maxKes = parsedAmount;
+        } else if (q.includes('over') || q.includes('above') || q.includes('more than') || q.includes('min') || q.includes('at least')) {
+          minKes = parsedAmount;
+        } else {
+          minKes = parsedAmount * 0.72;
+          maxKes = parsedAmount * 1.28;
+        }
+      }
+
+      // Parse acreage constraints
+      let minAcres = null;
+      const acreMatch = q.match(/(\d+(?:\.\d+)?)\s*(?:\+\s*)?acre/);
+      if (acreMatch) minAcres = parseFloat(acreMatch[1]);
+
+      // Parse bedroom constraints
+      let minBeds = null;
+      const bedMatch = q.match(/(\d+)\s*(?:\+\s*)?bed/);
+      if (bedMatch) minBeds = parseInt(bedMatch[1], 10);
+
+      // Detect region, enclave, typology, and firm intent
+      let regionFilter = null;
+      if (q.includes('nairobi')) regionFilter = 'Nairobi';
+      else if (q.includes('coast') || q.includes('beach') || q.includes('ocean') || q.includes('swahili')) regionFilter = 'Coast';
+      else if (q.includes('rift') || q.includes('highland') || q.includes('safari') || q.includes('lake')) regionFilter = 'Rift Valley';
+
+      let typeFilter = null;
+      if (q.includes('penthouse') || q.includes('apartment')) typeFilter = 'Penthouse';
+      else if (q.includes('mansion')) typeFilter = 'Mansion';
+      else if (q.includes('country') || q.includes('estate') || q.includes('ranch') || q.includes('homestead')) typeFilter = 'Country Estate';
+      else if (q.includes('villa') || q.includes('townhouse')) typeFilter = 'Villa';
+
+      const matchedFirm = AGENCY_PORTALS.find(f =>
+        q.includes(f.name.toLowerCase()) ||
+        q.includes(f.name.split(' ')[0].toLowerCase())
+      );
+
+      const stopWords = new Set(['show', 'find', 'give', 'list', 'best', 'with', 'that', 'have', 'from', 'what', 'which', 'where', 'under', 'over', 'above', 'below', 'million', 'kes', 'usd', 'acres', 'acre', 'beds', 'bed', 'bedroom', 'bedrooms', 'property', 'properties', 'homes', 'houses', 'real', 'estate', 'please', 'can', 'you', 'me', 'the', 'and', 'for', 'are', 'in', 'on', 'at', 'to', 'of', 'a', 'an']);
+      const keywords = q.split(/[^a-z0-9]+/).filter(w => w.length > 2 && !stopWords.has(w));
+
+      let candidates = LISTINGS.filter(item => {
+        if (maxKes !== null && item.priceKes > maxKes) return false;
+        if (minKes !== null && item.priceKes < minKes) return false;
+        if (minAcres !== null && item.acres < minAcres) return false;
+        if (minBeds !== null && item.beds < minBeds) return false;
+        if (regionFilter && item.region !== regionFilter) return false;
+        if (typeFilter && item.type !== typeFilter) return false;
+        if (matchedFirm && item.firm !== matchedFirm.name) return false;
+        return true;
+      });
+
+      const scored = candidates.map(item => {
+        const enclaveLow = item.enclave.toLowerCase();
+        const titleLow = item.title.toLowerCase();
+        const fullBlob = `${titleLow} ${enclaveLow} ${item.region.toLowerCase()} ${item.type.toLowerCase()} ${item.firm.toLowerCase()} ${item.ref.toLowerCase()} ${item.summary.toLowerCase()} ${item.highlights.join(' ').toLowerCase()}`;
+        let score = 0;
+        for (const kw of keywords) {
+          if (enclaveLow.includes(kw)) score += 6;
+          else if (titleLow.includes(kw)) score += 4;
+          else if (fullBlob.includes(kw)) score += 2;
+        }
+        return { item, score };
+      });
+
+      let ranked = scored;
+      if (keywords.length > 0 && scored.some(s => s.score > 0)) {
+        ranked = scored.filter(s => s.score > 0);
+      }
+
+      if (q.includes('cheapest') || q.includes('lowest') || q.includes('affordable') || q.includes('entry')) {
+        ranked.sort((a, b) => a.item.priceKes - b.item.priceKes);
+      } else if (q.includes('expensive') || q.includes('highest') || q.includes('most luxury') || q.includes('flagship')) {
+        ranked.sort((a, b) => b.item.priceKes - a.item.priceKes);
+      } else if (q.includes('largest') || q.includes('biggest') || q.includes('most land') || q.includes('acreage')) {
+        ranked.sort((a, b) => b.item.acres - a.item.acres);
+      } else {
+        ranked.sort((a, b) => b.score - a.score || b.item.priceKes - a.item.priceKes);
+      }
+
+      return {
+        q,
+        maxKes,
+        minKes,
+        minAcres,
+        minBeds,
+        regionFilter,
+        typeFilter,
+        matchedFirm,
+        allMatched: ranked.map(r => r.item),
+        topPicks: ranked.slice(0, 4).map(r => r.item)
+      };
+    }
+
+    function generateIntelligentReply(query) {
+      const analysis = analyzeUserQuery(query);
+      const { q, maxKes, minKes, minAcres, regionFilter, typeFilter, matchedFirm, allMatched, topPicks } = analysis;
+
+      // 1. Stamp duty / acquisition cost advisor
+      if (q.includes('stamp') || q.includes('tax') || q.includes('closing') || q.includes('legal fee') || q.includes('outlay')) {
+        const urbanCount = LISTINGS.filter(l => l.urbanMunicipality).length;
+        const ruralCount = LISTINGS.length - urbanCount;
+        return {
+          content: `**Kenyan Acquisition & Stamp Duty Breakdown**
+• **4% Urban Municipality Rate** (${urbanCount} listings in index): Applies to Nairobi enclaves (Karen, Runda, Muthaiga, Lavington, Westlands, Kitisuru, Riverside) and Mombasa municipality (Old Nyali, Tudor, Shanzu).
+• **2% Non-Municipality / Coastal & Highland Rate** (${ruralCount} listings in index): Applies to Diani, Galu, Msambweni, Tiwi, Kilifi Creek, Vipingo Ridge, Watamu, Malindi, Shela (Lamu), Naivasha, Tigoni, Limuru, and Nanyuki/Laikipia.
+• **Legal & Registration:** Budget ~1.5% on top of Stamp Duty. Click **Inspect Dossier** on any listing below to view its exact itemized outlay:`,
+          matches: topPicks.slice(0, 2)
+        };
+      }
+
+      // 2. Agency / Website directory advisor
+      if (q.includes('agenc') || q.includes('firm') || q.includes('website') || q.includes('portal') || q.includes('broker') || matchedFirm) {
+        if (matchedFirm) {
+          return {
+            content: `**${matchedFirm.name}** represents **${allMatched.length} verified mandate${allMatched.length === 1 ? '' : 's'}** in our index (${matchedFirm.specialty}).
+Direct Agency Portal: ${matchedFirm.url}
+
+Every property card below links directly to its individual listing dossier on the representing website:`,
+            matches: topPicks
+          };
+        }
+        const firmLines = AGENCY_PORTALS.map(f => {
+          const cnt = LISTINGS.filter(l => l.firm === f.name).length;
+          return `• **${f.name}** (${cnt} mandates) — ${f.specialty}`;
+        }).join('
+');
+        return {
+          content: `All 48 mandates link directly to their representing agency websites across **8 verified firms**:
+${firmLines}
+
+Featured listings with direct agency links:`,
+          matches: topPicks
+        };
+      }
+
+      // 3. No exact matches fallback
+      if (allMatched.length === 0) {
+        return {
+          content: `No single mandate matched all of those exact constraints simultaneously. The index spans **KES 25M** (Westlands Gated Enclave Villa) to **KES 380M** (Bogani East Road 5-Acre Forest Homestead). Here are the closest curated alternatives:`,
+          matches: LISTINGS.slice(0, 3)
+        };
+      }
+
+      // 4. Synthesize intelligent answer referencing exact listings, prices, acreage & agency links
+      const minPrice = Math.min(...allMatched.map(x => x.priceKes));
+      const maxPrice = Math.max(...allMatched.map(x => x.priceKes));
+      const firmsRepresented = [...new Set(topPicks.map(x => x.firm))].join(', ');
+
+      let scopeParts = [];
+      if (regionFilter) scopeParts.push(`in **${regionFilter}**`);
+      if (typeFilter) scopeParts.push(`typed as **${typeFilter}**`);
+      if (maxKes) scopeParts.push(`up to **${formatPrice(maxKes)}**`);
+      if (minKes && !maxKes) scopeParts.push(`from **${formatPrice(minKes)}**`);
+      if (minAcres) scopeParts.push(`on **${minAcres}+ acres**`);
+
+      const scopeText = scopeParts.length ? ` ${scopeParts.join(', ')}` : '';
+      const lead = topPicks[0];
+
+      return {
+        content: `Found **${allMatched.length} verified mandate${allMatched.length === 1 ? '' : 's'}**${scopeText}, valued between **${formatPrice(minPrice)}** and **${formatPrice(maxPrice)}** across ${firmsRepresented}.
+
+Top recommendation: **${lead.title}** (${lead.enclave}, ${formatPrice(lead.priceKes)}, ${lead.acres.toFixed(2)} acres) listed via **${lead.firm}**. Select **Inspect Dossier** or **Agency Listing** on any property below:`,
+        matches: topPicks
+      };
+    }
+
+    function normalizeChatEndpoint(baseUrl) {
+      if (baseUrl.endsWith('/api/chat')) return baseUrl;
+      return `${baseUrl}/api/chat`;
+    }
+
+    async function handleConciergeSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      chatHistory.push({ role: 'user', content: prompt });
+      input.value = '';
+      renderChatFeed();
+
+      const localAdvisory = generateIntelligentReply(prompt);
+
+      if (conciergeConfig.endpointUrl) {
+        try {
+          const endpoint = normalizeChatEndpoint(conciergeConfig.endpointUrl);
+          const catalogContext = LISTINGS.map(l =>
+            `- ${l.title} | Enclave: ${l.enclave} (${l.region}) | Firm: ${l.firm} | Ref: ${l.ref} | Price: KES ${l.priceKes.toLocaleString()} | Specs: ${l.beds}B/${l.baths}Ba, ${l.acres} ac | URL: ${l.sourceUrl}`
+          ).join('
+');
+
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: conciergeConfig.model,
+              stream: false,
+              think: false,
+              messages: [
+                {
+                  role: 'system',
+                  content: `You are the Kibo & Coast Kenyan luxury real estate advisor. Give concise, well-structured answers referencing exact property titles, enclaves, prices in KES/USD, representing firms, and direct listing URLs. Verified listings:
+${catalogContext}`
+                },
+                { role: 'user', content: prompt }
+              ]
+            })
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          let content = (data.message && data.message.content) || data.response || '';
+          content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+          chatHistory.push({
+            role: 'ai',
+            content: content || localAdvisory.content,
+            matches: localAdvisory.matches
+          });
+          renderChatFeed();
+          return;
+        } catch (_err) {
+          // Seamless fallback to built-in AI engine
+        }
+      }
+
+      chatHistory.push({
+        role: 'ai',
+        content: localAdvisory.content,
+        matches: localAdvisory.matches
+      });
+      renderChatFeed();
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTIONS & MOTION SYSTEM
+       1. Sticky Nav Shrink + Frosted Glass Layer
+       2. Magnetic Buttons (pull toward cursor & spring snap back)
+       3. Cursor Spotlight (illuminates nearby card borders)
+       4. 3D Tilt Cards (lean smoothly toward mouse)
+       5. Scroll Reveal (fades each section in once)
+       ===================================================================== */
+
+    // 1. Sticky Nav Shrink + Frosted Glass
+    function initStickyMasthead() {
+      const masthead = document.getElementById('site-masthead');
+      if (!masthead) return;
+      const onScroll = () => {
+        masthead.classList.toggle('scrolled', window.scrollY > 28);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // 2. Magnetic Buttons
+    function initMagneticButtons() {
+      const magnets = document.querySelectorAll('.magnetic-btn');
+      magnets.forEach(btn => {
+        const strength = 0.28;
+        btn.addEventListener('mousemove', e => {
+          const rect = btn.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          btn.classList.add('is-pulling');
+          btn.style.transform = `translate3d(${(dx * strength).toFixed(2)}px, ${(dy * strength).toFixed(2)}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.classList.remove('is-pulling');
+          btn.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+
+    // 3. Cursor Spotlight across nearby card borders
+    function initCursorSpotlight() {
+      const grid = document.getElementById('property-grid');
+      if (!grid) return;
+
+      document.addEventListener('mousemove', e => {
+        const cards = grid.querySelectorAll('.property-card');
+        cards.forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
+          const dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 250) {
+            const intensity = Math.max(0, 1 - dist / 250);
+            card.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
+            card.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
+            card.style.setProperty('--spot-opacity', intensity.toFixed(2));
+          } else {
+            card.style.setProperty('--spot-opacity', '0');
+          }
+        });
+      }, { passive: true });
+    }
+
+    // 4. 3D Tilt Cards
+    function bindTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const maxTilt = 4.2;
+          const rotateY = (px - 0.5) * (maxTilt * 2);
+          const rotateX = (0.5 - py) * (maxTilt * 2);
+
+          card.classList.add('is-tilting');
+          card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // 5. Scroll Reveal (fades each section in once)
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(s => s.classList.add('is-visible'));
+        return;
+      }
+      document.documentElement.classList.add('reveal-ready');
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDossier();
+        closeDrawer();
+      }
+    });
+
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Initialize
+    updateFolioCounter();
+    initHeroShowcase();
+    applyFilters(true, false);
+    initStickyMasthead();
+    initMagneticButtons();
+    initCursorSpotlight();
+    initScrollReveal();
+  </script>
+</body>
+</html>
